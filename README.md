@@ -1,13 +1,13 @@
 # AI로 구현하는 프론트엔드 애플리케이션 - 실습 저장소
 
-"AI로 구현하는 프론트엔드 애플리케이션" 과정의 수강생용 실습 저장소다. 실습 폴더와 환경 점검 스크립트, AI Agent와 세션을 이어 가는 기록의 템플릿이 들어 있다.
+"AI로 구현하는 프론트엔드 애플리케이션" 과정의 수강생용 실습 저장소입니다. 실습 폴더와 환경 점검 스크립트, AI Agent와 세션을 이어 가는 기록의 템플릿이 들어 있습니다.
 
-실습은 상황을 읽고 **지시문을 직접 써서 AI Agent에게 맡긴 뒤 결과를 확인**하는 방식이다. AI Agent는 Claude Code · Codex · Kiro 가운데 하나를 쓴다.
+실습은 상황을 읽고 **지시문을 직접 써서 AI Agent에게 맡긴 뒤 결과를 확인**하는 방식입니다. AI Agent는 Claude Code · Codex · Kiro 가운데 하나를 사용합니다.
 
 ## 시작하기
 
-1. [`classroom/SETUP.md`](classroom/SETUP.md)를 따라 실습 환경을 준비한다 (Node.js · Git · 편집기 · AI Agent).
-2. 이 저장소를 받고 원본과의 연결을 끊는다.
+1. [`classroom/SETUP.md`](classroom/SETUP.md)를 따라 실습 환경을 준비합니다 (Node.js · Git · 편집기 · AI Agent).
+2. 이 저장소를 받고 원본과의 연결을 끊습니다.
 
    ```bash
    git clone https://github.com/lsmin625/book-frontend-lab.git frontend-lab
@@ -15,13 +15,13 @@
    git remote remove origin
    ```
 
-3. 환경을 점검한다.
+3. 환경을 점검합니다.
 
    ```bash
    node classroom/check-env.mjs
    ```
 
-4. 실습마다 그 폴더의 `README.md`를 읽고 진행한다. AI Agent는 실습 폴더 안에서 실행한다.
+4. 실습마다 그 폴더의 `README.md`를 읽고 진행합니다. AI Agent는 실습 폴더 안에서 실행합니다.
 
 ## 폴더
 
@@ -48,15 +48,15 @@
 | [`09-spec`](classroom/labs/09-spec) | 주문을 보내는 장바구니 (`vue` · `react`) | 9 AI Agent와 협업하기 |
 | [`10-ontable`](classroom/labs/10-ontable) | 종합 실습 - 요구사항 · 화면 시안 · API 명세로 서비스를 처음부터 구현 | 10 종합 실습 |
 
-- Part 6 이후의 실습은 Vue와 React(Part 7은 Nuxt와 Next.js) 가운데 고른 쪽 폴더에서만 `npm ci`를 실행한다.
-- 실습을 처음 상태로 되돌리는 방법은 실습 폴더마다의 `README.md`에 있다.
+- Part 6 이후의 실습은 Vue와 React(Part 7은 Nuxt와 Next.js) 가운데 고른 쪽 폴더에서만 `npm ci`를 실행합니다.
+- 실습을 처음 상태로 되돌리는 방법은 실습 폴더마다의 `README.md`에 있습니다.
 
 ## 예제 서비스
 
-실습의 장면은 모두 골목 식당의 테이블 주문 서비스 **OnTables**(온테이블)다. 손님은 테이블의 QR 코드로 주문하고 사장님은 주문 보드에서 주문을 처리한다. 종합 실습 `10-ontable`에서 이 서비스의 프론트엔드를 처음부터 만든다.
+실습의 장면은 모두 골목 식당의 테이블 주문 서비스 **OnTables**(온테이블)입니다. 손님은 테이블의 QR 코드로 주문하고 사장님은 주문 보드에서 주문을 처리합니다. 종합 실습 `10-ontable`에서 이 서비스의 프론트엔드를 처음부터 만듭니다.
 
-- 시연 사이트: <https://on-tables.web.app> - 서비스를 직접 사용해 볼 수 있다.
-- 시연 사이트의 화면은 실습 폴더와 교재의 예시 화면과 일치하지 않는다. 실습의 화면은 개념을 설명하려고 따로 만든 것이고, 종합 실습의 기준은 `10-ontable`의 요구사항 · 화면 시안 · API 명세다.
+- 시연 사이트: <https://on-tables.web.app> - 서비스를 직접 사용해 볼 수 있습니다.
+- 시연 사이트의 화면은 실습 폴더와 교재의 예시 화면과 일치하지 않습니다. 실습의 화면은 개념을 설명하려고 따로 만든 것이고, 종합 실습의 기준은 `10-ontable`의 요구사항 · 화면 시안 · API 명세입니다.
 
 ## 라이선스
 
