@@ -57,3 +57,12 @@
 
 - 시연 사이트: <https://on-tables.web.app> - 서비스를 직접 사용해 볼 수 있다.
 - 시연 사이트의 화면은 실습 폴더와 교재의 예시 화면과 일치하지 않는다. 실습의 화면은 개념을 설명하려고 따로 만든 것이고, 종합 실습의 기준은 `10-ontable`의 요구사항 · 화면 시안 · API 명세다.
+
+## 라이선스
+
+Copyright (c) 2026 이상민
+
+| 대상 | 라이선스 |
+|---|---|
+| 실습 코드 · 세션 킷의 템플릿 · 화면 시안과 표준 CSS · 메뉴 그림 · API 명세 · 점검 스크립트 | [MIT](LICENSE) - 자기 프로젝트에 자유롭게 가져다 쓴다 |
+| 설명 문서 - 이 `README.md` · `classroom/SETUP.md` · 실습 폴더 첫머리의 `README.md` · `10-ontable`의 `requirements.md`와 `guide.md` | [CC BY-NC-SA 4.0](LICENSE-docs.md) - 출처를 밝히고 비영리로, 고쳐서 배포할 때는 같은 조건으로 |
