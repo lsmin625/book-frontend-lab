@@ -82,7 +82,7 @@ git config --global user.email "you@example.com"
 
 ```bash
 # macOS / Linux / WSL
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 # 터미널을 새로 연 뒤
 nvm install 24
 nvm alias default 24
