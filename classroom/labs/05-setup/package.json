@@ -1,0 +1,21 @@
+{
+  "name": "ontable-menu",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "api": "node api.mjs",
+    "serve": "node serve.mjs"
+  },
+  "dependencies": {
+    "left-pad": "^1.3.0",
+    "querystring": "^0.2.1"
+  },
+  "devDependencies": {
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메뉴 관리 - 사장님 (A-3)</title>
+<link rel="stylesheet" href="ontable.css">
+</head>
+<!--
+시안: 사장님 메뉴 관리 /admin/stores/101/menus - requirements.md A-3
+- 메뉴 목록 표: 사진 · 이름 · 분류 · 가격 · 품절 스위치(role="switch" + aria-checked, 글자로도 "품절" · "판매 중")
+- 스위치는 응답을 기다리지 않고 먼저 바뀌고, 실패하면 되돌리고 오류 띠
+- 선택 과제 S-1(등록 · 수정 · 삭제 · 사진)은 이 화면에 더함 - 입력 칸은 .ot-field, 서버의 field 오류는 .ot-field__error
+-->
+<body>
+<header class="ot-admin-header">
+  <span class="ot-admin-header__title">골목분식</span>
+  <nav aria-label="사장님 메뉴"><a href="admin-orders.html">주문 보드</a><a aria-current="page" href="admin-menus.html">메뉴 관리</a></nav>
+  <span>골목분식 사장님</span>
+  <button class="ot-btn ot-btn--sm" type="button">로그아웃</button>
+</header>
+<main class="ot-page ot-page--wide">
+  <h1 style="margin-bottom:16px">메뉴 관리</h1>
+  <table class="ot-table">
+    <thead><tr><th scope="col"><span class="ot-visually-hidden">사진</span></th><th scope="col">이름</th><th scope="col">분류</th><th scope="col">가격</th><th scope="col">품절</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><img src="photos/tteokbokki.svg" alt="" width="48" height="48"></td><td>떡볶이</td><td>분식</td><td>₩5,000</td>
+        <td><button class="ot-switch" type="button" role="switch" aria-checked="false" aria-label="떡볶이 품절">판매 중</button></td>
+      </tr>
+      <tr>
+        <td><img src="photos/gimbap.svg" alt="" width="48" height="48"></td><td>김밥</td><td>분식</td><td>₩4,000</td>
+        <td><button class="ot-switch" type="button" role="switch" aria-checked="false" aria-label="김밥 품절">판매 중</button></td>
+      </tr>
+      <tr>
+        <td><img src="photos/eomuk.svg" alt="" width="48" height="48"></td><td>어묵</td><td>분식</td><td>₩3,000</td>
+        <td><button class="ot-switch" type="button" role="switch" aria-checked="false" aria-label="어묵 품절">판매 중</button></td>
+      </tr>
+      <tr>
+        <td><img src="photos/sundae.svg" alt="" width="48" height="48"></td><td>순대</td><td>분식</td><td>₩5,000</td>
+        <td><button class="ot-switch" type="button" role="switch" aria-checked="true" aria-label="순대 품절">품절</button></td>
+      </tr>
+      <tr>
+        <td><img src="photos/sikhye.svg" alt="" width="48" height="48"></td><td>식혜</td><td>음료</td><td>₩2,000</td>
+        <td><button class="ot-switch" type="button" role="switch" aria-checked="false" aria-label="식혜 품절">판매 중</button></td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

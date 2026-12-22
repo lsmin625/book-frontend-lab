@@ -1,0 +1,22 @@
+/* OnTables 손님 화면 - 두 프로젝트(nuxt · next)가 함께 쓰는 스타일 */
+:root { color-scheme: light dark; }
+body { margin: 0 auto; padding: 1rem; max-width: 40rem; font-family: system-ui, sans-serif; line-height: 1.5; }
+h1 { margin: 0; font-size: 1.5rem; }
+a { color: inherit; }
+.header { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 0.75rem; border-bottom: 2px solid #8c959f66; }
+.header .table { color: #57606a; }
+.section-title { margin: 1rem 0 0.5rem; font-size: 1rem; color: #57606a; }
+.card { display: flex; gap: 1rem; align-items: center; margin-bottom: 0.75rem; padding: 0.75rem; border: 1px solid #8c959f66; border-radius: 0.75rem; }
+.card .info { flex: 1; }
+.card .name { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.card .price { margin: 0; }
+.add { min-height: 2.75rem; padding: 0 1rem; border: 1px solid #8c959f66; border-radius: 0.5rem; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.cart-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 0.75rem; background: #1f6feb; color: #fff; font-weight: 700; }
+.cart-bar nav { display: flex; gap: 1rem; }
+.order { min-height: 2.75rem; padding: 0 1.25rem; border: 0; border-radius: 0.5rem; background: #1a7f37; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.note { margin-top: 1.5rem; font-size: 0.875rem; color: #57606a; }
+.admin { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; }
+.admin aside { padding: 0.75rem; border-radius: 0.75rem; background: #8c959f22; }
+.admin aside p { margin: 0 0 0.5rem; font-weight: 700; }
+.toc { padding-left: 1.25rem; }
+.toc li { margin: 0.25rem 0; }

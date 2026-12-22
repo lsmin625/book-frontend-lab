@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상태마다의 모습</title>
+<link rel="stylesheet" href="ontable.css">
+</head>
+<!--
+시안: 상태마다의 모습 - 불러오는 중 · 실패 · 비어 있음 · 알림 · 확인 창
+- 시안 화면(customer-*.html · admin-*.html)에는 정상 모습만 그렸으므로 상태는 여기서 가져다 씀
+-->
+<body>
+<main class="ot-page">
+  <h1>상태마다의 모습</h1>
+  <p class="ot-meta">화면마다 아래 부품을 그대로 씀 - 문구는 requirements.md</p>
+
+  <h2 style="margin-top:24px">불러오는 중 (메뉴판)</h2>
+  <ul class="ot-menu-list" aria-busy="true" aria-label="메뉴를 불러오는 중">
+    <li><div class="ot-menu-card"><span class="ot-menu-card__photo ot-skeleton"></span><span class="ot-menu-card__body"><span class="ot-skeleton" style="width:60%"></span><span class="ot-skeleton" style="width:35%"></span></span></div></li>
+    <li><div class="ot-menu-card"><span class="ot-menu-card__photo ot-skeleton"></span><span class="ot-menu-card__body"><span class="ot-skeleton" style="width:50%"></span><span class="ot-skeleton" style="width:30%"></span></span></div></li>
+  </ul>
+  <h2 style="margin-top:24px">사진이 없는 메뉴 (할매국밥 102)</h2>
+  <ul class="ot-menu-list">
+    <li><a class="ot-menu-card" href="#"><span class="ot-menu-card__photo ot-menu-card__photo--none" aria-hidden="true">돼</span><span class="ot-menu-card__body"><span class="ot-menu-card__name">돼지국밥</span><span class="ot-menu-card__price">₩9,000</span></span></a></li>
+    <li><a class="ot-menu-card" href="#"><span class="ot-menu-card__photo ot-menu-card__photo--none" aria-hidden="true">순</span><span class="ot-menu-card__body"><span class="ot-menu-card__name">순대국밥</span><span class="ot-menu-card__price">₩9,000</span></span></a></li>
+  </ul>
+
+  <h2 style="margin-top:24px">불러오지 못함</h2>
+  <div class="ot-empty" role="alert">
+    <p>서버에 연결하지 못했습니다. 연결을 확인하고 다시 시도해 주세요</p>
+    <button class="ot-btn" type="button">다시 시도</button>
+  </div>
+
+  <h2 style="margin-top:24px">영업 전 가게 (메뉴판 위)</h2>
+  <div class="ot-notice ot-notice--warn"><p>🕒 지금은 주문을 받지 않습니다</p></div>
+
+  <h2 style="margin-top:24px">품절 메뉴의 상세</h2>
+  <div class="ot-action-bar" style="position:static">
+    <div class="ot-qty"><button type="button" disabled aria-label="수량 줄이기">−</button><output>1</output><button type="button" disabled aria-label="수량 늘리기">+</button></div>
+    <button class="ot-btn ot-btn--primary" type="button" disabled>품절</button>
+  </div>
+
+  <h2 style="margin-top:24px">빈 장바구니</h2>
+  <div class="ot-empty">
+    <p>담은 메뉴가 없습니다</p>
+    <a class="ot-btn" href="customer-menu.html">메뉴판으로</a>
+  </div>
+
+  <h2 style="margin-top:24px">주문을 보내는 중</h2>
+  <button class="ot-btn ot-btn--primary ot-btn--block" type="button" disabled>주문을 보내는 중</button>
+
+  <h2 style="margin-top:24px">테이블 번호가 없음 (장바구니)</h2>
+  <div class="ot-notice ot-notice--warn"><p>직원에게 테이블 번호를 확인해 주세요</p></div>
+
+  <h2 style="margin-top:24px">연결이 끊겨 주문 실패</h2>
+  <div class="ot-notice ot-notice--error" role="alert"><p>⚠ 주문을 보내지 못했습니다 - 주문이 들어갔을 수 있으니 직원에게 확인해 주세요 <button class="ot-btn ot-btn--sm" type="button">다시 시도</button></p></div>
+
+  <h2 style="margin-top:24px">없는 가게 · 없는 메뉴 · 없는 주문</h2>
+  <div class="ot-empty"><p>없는 가게입니다</p></div>
+
+  <h2 style="margin-top:24px">다른 가게 (사장님)</h2>
+  <div class="ot-empty"><p>이 가게의 사장님만 볼 수 있습니다</p><a class="ot-btn" href="admin-orders.html">내 가게로</a></div>
+
+  <h2 style="margin-top:24px">취소 확인 (사장님)</h2>
+  <dialog class="ot-dialog" open style="position:static">
+    <p><b>2403번 주문을 취소할까요?</b></p>
+    <p class="ot-meta">취소하면 되돌릴 수 없습니다</p>
+    <div class="ot-dialog__actions"><button class="ot-btn" type="button">돌아가기</button><button class="ot-btn ot-btn--danger" type="button">주문 취소</button></div>
+  </dialog>
+
+  <h2 style="margin-top:24px">실시간 연결 상태 (선택 과제 S-2)</h2>
+  <p><span class="ot-live">실시간 연결됨</span> · <span class="ot-live ot-live--off">연결이 끊겨 다시 연결하는 중</span></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/* 골목분식 메뉴판 */
+:root { color-scheme: light dark; }
+body { margin: 0 auto; padding: 1rem; max-width: 40rem; font-family: system-ui, sans-serif; line-height: 1.5; }
+h1 { font-size: 1.5rem; }
+.menus { list-style: none; margin: 0; padding: 0; }
+.menus li { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #8c959f66; }
+button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid #8c959f66; border-radius: 0.5rem; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.total { font-size: 1.2rem; font-weight: 700; }

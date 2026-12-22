@@ -1,0 +1,102 @@
+# OnTables API 명세 (실습 02-contract용 발췌) - OpenAPI 형식
+# 화면은 이 명세대로 요청하고 응답을 읽는다. 서버는 이미 이 명세대로 동작한다
+openapi: 3.1.0
+info:
+  title: OnTables API
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000/api
+paths:
+  /stores/{storeId}/menus:
+    get:
+      summary: 메뉴 목록
+      parameters:
+        - { name: storeId, in: path, required: true, schema: { type: integer }, example: 101 }
+      responses:
+        '200':
+          description: 메뉴 배열
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Menu' } }
+  /stores/{storeId}/orders:
+    post:
+      summary: 주문 생성
+      parameters:
+        - { name: storeId, in: path, required: true, schema: { type: integer } }
+        - { name: Idempotency-Key, in: header, schema: { type: string }, description: 주문 시도마다 화면이 만든 값. 같은 값으로 다시 온 요청은 새로 만들지 않고 처음 만든 주문을 200으로 돌려줌 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/OrderRequest' }
+      responses:
+        '200': { description: 같은 멱등 키로 이미 접수된 주문, content: { application/json: { schema: { $ref: '#/components/schemas/Order' } } } }
+        '201': { description: 주문 접수, content: { application/json: { schema: { $ref: '#/components/schemas/Order' } } } }
+        '400': { description: 입력 오류, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '403': { description: 테이블 확인 실패, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '409': { description: 품절된 메뉴 (code SOLD_OUT), content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /auth/login:
+    post:
+      summary: 사장님 로그인 - 성공하면 세션 쿠키(sid, HttpOnly)를 심음
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [id, password], properties: { id: { type: string }, password: { type: string } } }
+      responses:
+        '200': { description: 로그인 성공, content: { application/json: { schema: { type: object, properties: { name: { type: string }, storeId: { type: integer } } } } } }
+        '401': { description: 아이디 또는 비밀번호가 다름 (code WRONG_PASSWORD), content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /admin/stores/{storeId}/orders:
+    get:
+      summary: 사장님의 주문 목록 (로그인 필요)
+      parameters:
+        - { name: storeId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: 주문 목록, content: { application/json: { schema: { type: object, properties: { orders: { type: array, items: { $ref: '#/components/schemas/Order' } } } } } } }
+        '401': { description: 로그인하지 않았거나 로그인이 풀림 (code LOGIN_REQUIRED), content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '403': { description: 이 가게의 사장님이 아님 (code FORBIDDEN_STORE), content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+components:
+  schemas:
+    Menu:
+      type: object
+      required: [id, category, name, description, price, soldOut]
+      properties:
+        id: { type: integer }
+        category: { type: string, enum: [snack, drinks] }
+        name: { $ref: '#/components/schemas/Text' }
+        description: { oneOf: [{ $ref: '#/components/schemas/Text' }, { type: 'null' }] }
+        price: { type: integer, description: 원 단위 정수 }
+        soldOut: { type: boolean }
+    Text:
+      type: object
+      required: [ko, en]
+      properties:
+        ko: { type: string }
+        en: { type: string }
+    OrderRequest:
+      type: object
+      required: [table, key, items]
+      properties:
+        table: { type: integer }
+        key: { type: string, description: 테이블 QR의 확인 값 }
+        items: { type: array, items: { $ref: '#/components/schemas/OrderItem' } }
+    OrderItem:
+      type: object
+      required: [menuId, qty]
+      properties:
+        menuId: { type: integer }
+        qty: { type: integer, minimum: 1, maximum: 20 }
+    Order:
+      type: object
+      properties:
+        id: { type: integer }
+        table: { type: integer }
+        total: { type: integer, description: 서버가 계산한 합계 (원) }
+        status: { type: string, enum: [received, cooking, served, canceled] }
+        orderedAt: { type: string, format: date-time }
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string, description: 화면이 분기에 쓰는 오류 이름 }
+        message: { type: string, description: 사람이 읽는 안내 문구 }

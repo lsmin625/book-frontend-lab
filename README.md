@@ -1,0 +1,56 @@
+# AI로 구현하는 프론트엔드 애플리케이션 - 실습 저장소
+
+"AI로 구현하는 프론트엔드 애플리케이션" 과정의 수강생용 실습 저장소다. 실습 폴더와 환경 점검 스크립트, AI Agent와 세션을 이어 가는 기록의 템플릿이 들어 있다.
+
+실습은 상황을 읽고 **지시문을 직접 써서 AI Agent에게 맡긴 뒤 결과를 확인**하는 방식이다. AI Agent는 Claude Code · Codex · Kiro 가운데 하나를 쓴다.
+
+## 시작하기
+
+1. [`classroom/SETUP.md`](classroom/SETUP.md)를 따라 실습 환경을 준비한다 (Node.js · Git · 편집기 · AI Agent).
+2. 이 저장소를 받고 원본과의 연결을 끊는다.
+
+   ```bash
+   git clone https://github.com/lsmin625/book-frontend-lab.git frontend-lab
+   cd frontend-lab
+   git remote remove origin
+   ```
+
+3. 환경을 점검한다.
+
+   ```bash
+   node classroom/check-env.mjs
+   ```
+
+4. 실습마다 그 폴더의 `README.md`를 읽고 진행한다. AI Agent는 실습 폴더 안에서 실행한다.
+
+## 폴더
+
+| 경로 | 내용 |
+|---|---|
+| `classroom/SETUP.md` | 실습 환경 구성 가이드 |
+| `classroom/check-env.mjs` | 환경 점검 스크립트 |
+| `classroom/labs/` | 실습 폴더 - Part마다 하나 |
+| `classroom/templates/ai-session-kit/` | 세션 진행 관리 킷 - 지침 파일 · 진행 기록 · 결정 기록 · 작업 이력 · 명세의 템플릿 |
+
+## 실습
+
+| 폴더 | 실습 | Part |
+|---|---|---|
+| [`00-introduction`](classroom/labs/00-introduction) | 첫 웹 페이지 지시 | 0 오리엔테이션 |
+| [`01-diagnosis`](classroom/labs/01-diagnosis) | 빈 메뉴판 진단과 재지시 | 1 브라우저와 웹 |
+| [`02-contract`](classroom/labs/02-contract) | 명세와 어긋난 주문 화면 | 2 프론트엔드와 백엔드 |
+| [`03-layout`](classroom/labs/03-layout) | 내 모니터에서만 맞는 메뉴판 | 3 HTML · CSS |
+| [`04-vanilla`](classroom/labs/04-vanilla) | 한 번만 맞는 장바구니 | 4 JavaScript |
+| [`05-setup`](classroom/labs/05-setup) | 개발 서버에서만 되는 프로젝트 | 5 프론트엔드 구현 방식 |
+| [`06-routing`](classroom/labs/06-routing) | 눌러서 갈 때만 멀쩡한 주문 앱 (`vue` · `react`) | 6 프레임워크 핵심 개념 |
+| [`07-ssr`](classroom/labs/07-ssr) | 화면에서는 멀쩡한 메뉴판 (`nuxt` · `next`) | 7 프레임워크 실전 |
+| [`08-components`](classroom/labs/08-components) | 이름 없이 적힌 사장님의 메모 (`vue` · `react`) | 8 UI 컴포넌트와 인터랙션 |
+| [`09-spec`](classroom/labs/09-spec) | 주문을 보내는 장바구니 (`vue` · `react`) | 9 AI Agent와 협업하기 |
+| [`10-ontable`](classroom/labs/10-ontable) | 종합 실습 - 요구사항 · 화면 시안 · API 명세로 서비스를 처음부터 구현 | 10 종합 실습 |
+
+- Part 6 이후의 실습은 Vue와 React(Part 7은 Nuxt와 Next.js) 가운데 고른 쪽 폴더에서만 `npm ci`를 실행한다.
+- 실습을 처음 상태로 되돌리는 방법은 실습 폴더마다의 `README.md`에 있다.
+
+## 예제 서비스
+
+실습의 장면은 모두 골목 식당의 테이블 주문 서비스 **OnTables**(온테이블)다. 손님은 테이블의 QR 코드로 주문하고 사장님은 주문 보드에서 주문을 처리한다. 종합 실습 `10-ontable`에서 이 서비스의 프론트엔드를 처음부터 만든다.

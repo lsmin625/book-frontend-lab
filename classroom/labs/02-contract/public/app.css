@@ -1,0 +1,7 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; color: #1f2328; }
+h1 { font-size: 1.5rem; }
+ul { padding-left: 1.2rem; }
+li { margin: 0.3rem 0; }
+input[type="number"] { width: 3.5rem; }
+.error { color: #cf222e; }
+.sold-out { color: #8c959f; text-decoration: line-through; }

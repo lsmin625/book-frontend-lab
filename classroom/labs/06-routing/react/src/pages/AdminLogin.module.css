@@ -1,0 +1,5 @@
+.form { display: grid; gap: 0.5rem; margin-top: 1rem; }
+.form label { display: flex; gap: 0.75rem; align-items: center; }
+.form input { flex: 1; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid #8c959f; border-radius: 0.5rem; font: inherit; }
+.error { margin: 0; color: #cf222e; }
+.submit { border-color: #1f6feb; background: #1f6feb; color: #fff; font-weight: 700; }

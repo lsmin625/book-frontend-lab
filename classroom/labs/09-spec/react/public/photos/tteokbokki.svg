@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="떡볶이">
+  <rect width="160" height="120" fill="#fde8e4"/>
+  <ellipse cx="80" cy="70" rx="58" ry="30" fill="#fff" stroke="#c9d1d9" stroke-width="3"/>
+  <g fill="#e03131" stroke="#a51111" stroke-width="2">
+    <rect x="42" y="56" width="34" height="12" rx="6" transform="rotate(-12 59 62)"/>
+    <rect x="70" y="66" width="34" height="12" rx="6" transform="rotate(8 87 72)"/>
+    <rect x="84" y="52" width="34" height="12" rx="6" transform="rotate(-20 101 58)"/>
+    <rect x="52" y="72" width="34" height="12" rx="6" transform="rotate(16 69 78)"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "rules": {
+    "no-restricted-properties": ["error", { "property": "toLocaleString", "message": "금액은 formatPrice로 표시한다 (AGENTS.md)" }],
+    "no-restricted-globals": ["error", { "name": "Intl", "message": "금액은 formatPrice로 표시한다 (AGENTS.md)" }]
+  },
+  "overrides": [
+    { "files": ["src/shared/menus.ts"], "rules": { "no-restricted-globals": "off" } }
+  ]
+}

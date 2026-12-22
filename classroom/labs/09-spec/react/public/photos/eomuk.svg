@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="어묵">
+  <rect width="160" height="120" fill="#fff4e0"/>
+  <g stroke="#8d6e63" stroke-width="3" stroke-linecap="round">
+    <line x1="50" y1="14" x2="50" y2="108"/><line x1="80" y1="14" x2="80" y2="108"/><line x1="110" y1="14" x2="110" y2="108"/>
+  </g>
+  <g fill="#e0a45c" stroke="#b9772f" stroke-width="2">
+    <path d="M38 30 q12 10 24 0 q-12 10 0 20 q-12 10 0 20 q-12 10 -24 0 q12 -10 0 -20 q12 -10 0 -20z"/>
+    <path d="M68 30 q12 10 24 0 q-12 10 0 20 q-12 10 0 20 q-12 10 -24 0 q12 -10 0 -20 q12 -10 0 -20z"/>
+    <path d="M98 30 q12 10 24 0 q-12 10 0 20 q-12 10 0 20 q-12 10 -24 0 q12 -10 0 -20 q12 -10 0 -20z"/>
+  </g>
+</svg>

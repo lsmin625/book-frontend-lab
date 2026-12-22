@@ -1,0 +1,882 @@
+/*
+ * OnTables 표준 CSS
+ * - 1부 디자인 토큰: 색 · 글자 · 간격 · 모서리 - 다크 모드(선택 과제 S-3)는 이 값만 바꿔 만든다
+ * - 2부 공통 부품: 클래스 이름은 ot- 로 시작 - 그대로 쓰거나 컴포넌트의 스타일로 옮긴다
+ * - 3부 손님 화면 · 4부 사장님 화면
+ * 화면 시안(screens/*.html)이 이 파일만으로 그려진다
+ */
+
+/* ── 1부 디자인 토큰 ── */
+:root {
+  --ot-color-text: #1f2328;
+  --ot-color-muted: #59636e;
+  --ot-color-line: #d0d7de;
+  --ot-color-bg: #ffffff;
+  --ot-color-surface: #f6f8fa;
+  --ot-color-photo: #ffe3c2; /* 사진 자리의 바탕 - 사진이 오기 전과 사진이 없는 메뉴 */
+  --ot-color-primary: #c2410c; /* 흰 글자와 대비 5.2:1 */
+  --ot-color-primary-soft: #fff1e8;
+  --ot-color-danger: #cf222e;
+  --ot-color-danger-soft: #ffebe9;
+  --ot-color-success: #1a7f37;
+  --ot-color-success-soft: #dafbe1;
+  --ot-color-info: #0969da;
+  --ot-color-info-soft: #ddf4ff;
+  --ot-color-warn: #9a6700;
+  --ot-color-warn-soft: #fff8c5;
+
+  --ot-font: system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --ot-text-sm: 0.875rem;
+  --ot-text-md: 1rem;
+  --ot-text-lg: 1.25rem;
+  --ot-text-xl: 1.5rem;
+
+  --ot-space-1: 4px;
+  --ot-space-2: 8px;
+  --ot-space-3: 12px;
+  --ot-space-4: 16px;
+  --ot-space-6: 24px;
+  --ot-space-8: 32px;
+
+  --ot-radius: 8px;
+  --ot-radius-lg: 12px;
+  --ot-shadow: 0 1px 3px rgb(31 35 40 / 12%);
+  --ot-header-h: 56px;
+  --ot-tap: 44px; /* 손가락으로 누르는 부품의 최소 크기 */
+}
+
+/* ── 기본 ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ot-font);
+  font-size: var(--ot-text-md);
+  line-height: 1.5;
+  color: var(--ot-color-text);
+  background: var(--ot-color-bg);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.3;
+}
+
+a {
+  color: var(--ot-color-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ot-color-info);
+  outline-offset: 2px;
+}
+
+.ot-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── 2부 공통 부품 ── */
+
+/* 화면의 틀 - 손님은 좁은 한 줄, 사장님은 넓게 */
+.ot-page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--ot-space-4);
+}
+
+.ot-page--wide {
+  max-width: 1200px;
+  padding: var(--ot-space-6);
+}
+
+/* 머리줄 */
+.ot-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--ot-space-3);
+  min-height: var(--ot-header-h);
+  padding: 0 var(--ot-space-4);
+  background: var(--ot-color-bg);
+  border-bottom: 1px solid var(--ot-color-line);
+}
+
+.ot-header__title {
+  min-width: 0;
+  margin-right: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--ot-text-lg);
+  font-weight: 700;
+}
+
+/* 버튼 */
+.ot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ot-space-2);
+  min-height: var(--ot-tap);
+  padding: 0 var(--ot-space-4);
+  font: inherit;
+  font-weight: 600;
+  color: var(--ot-color-text);
+  text-decoration: none;
+  background: var(--ot-color-bg);
+  border: 1px solid var(--ot-color-line);
+  border-radius: var(--ot-radius);
+  cursor: pointer;
+}
+
+.ot-btn--primary {
+  color: #fff;
+  background: var(--ot-color-primary);
+  border-color: var(--ot-color-primary);
+}
+
+.ot-btn--danger {
+  color: var(--ot-color-danger);
+  border-color: currentColor;
+}
+
+.ot-btn--block {
+  width: 100%;
+}
+
+.ot-btn--sm {
+  min-height: 36px;
+  padding: 0 var(--ot-space-3);
+  font-size: var(--ot-text-sm);
+}
+
+.ot-btn:disabled,
+.ot-btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ot-btn--link {
+  min-height: auto;
+  padding: 0;
+  color: var(--ot-color-primary);
+  border: 0;
+  background: none;
+}
+
+/* 배지 - 품절 · 상태 */
+.ot-badge {
+  display: inline-block;
+  padding: 0 var(--ot-space-2);
+  font-size: var(--ot-text-sm);
+  font-weight: 600;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+.ot-badge--soldout {
+  color: var(--ot-color-text);
+}
+
+.ot-badge--received {
+  color: var(--ot-color-info);
+}
+
+.ot-badge--cooking {
+  color: var(--ot-color-warn);
+}
+
+.ot-badge--served {
+  color: var(--ot-color-success);
+}
+
+.ot-badge--canceled {
+  color: var(--ot-color-danger);
+}
+
+/* 알림 띠 - 영업 전 · 오류 · 성공, 글자와 아이콘으로 구분 (색만으로 구분하지 않음) */
+.ot-notice {
+  display: flex;
+  gap: var(--ot-space-2);
+  align-items: flex-start;
+  margin: var(--ot-space-3) 0;
+  padding: var(--ot-space-3) var(--ot-space-4);
+  border-left: 4px solid currentColor;
+  border-radius: var(--ot-radius);
+}
+
+.ot-notice > p {
+  margin: 0;
+  color: var(--ot-color-text);
+}
+
+.ot-notice--info {
+  color: var(--ot-color-info);
+  background: var(--ot-color-info-soft);
+}
+
+.ot-notice--warn {
+  color: var(--ot-color-warn);
+  background: var(--ot-color-warn-soft);
+}
+
+.ot-notice--error {
+  color: var(--ot-color-danger);
+  background: var(--ot-color-danger-soft);
+}
+
+.ot-notice--success {
+  color: var(--ot-color-success);
+  background: var(--ot-color-success-soft);
+}
+
+/* 비어 있음 · 없는 페이지 */
+.ot-empty {
+  padding: var(--ot-space-8) var(--ot-space-4);
+  text-align: center;
+  color: var(--ot-color-muted);
+}
+
+.ot-empty > p {
+  margin: 0 0 var(--ot-space-4);
+}
+
+/* 불러오는 중 - 자리를 미리 잡아 화면이 밀리지 않게 */
+.ot-skeleton {
+  display: block;
+  height: 1em;
+  background: linear-gradient(90deg, #eaeef2 25%, #f6f8fa 50%, #eaeef2 75%);
+  background-size: 200% 100%;
+  border-radius: var(--ot-radius);
+  animation: ot-shimmer 1.2s infinite;
+}
+
+@keyframes ot-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-skeleton {
+    animation: none;
+  }
+}
+
+/* 수량 */
+.ot-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ot-color-line);
+  border-radius: var(--ot-radius);
+}
+
+.ot-qty > button {
+  width: var(--ot-tap);
+  height: var(--ot-tap);
+  font-size: var(--ot-text-lg);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.ot-qty > output {
+  min-width: 2.5ch;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* 입력 칸 */
+.ot-field {
+  display: grid;
+  gap: var(--ot-space-1);
+  margin-bottom: var(--ot-space-4);
+}
+
+.ot-field > label {
+  font-weight: 600;
+}
+
+.ot-field > input,
+.ot-field > select,
+.ot-field > textarea {
+  min-height: var(--ot-tap);
+  padding: var(--ot-space-2) var(--ot-space-3);
+  font: inherit;
+  border: 1px solid var(--ot-color-line);
+  border-radius: var(--ot-radius);
+}
+
+.ot-field > [aria-invalid='true'] {
+  border-color: var(--ot-color-danger);
+}
+
+.ot-field__error {
+  margin: 0;
+  font-size: var(--ot-text-sm);
+  color: var(--ot-color-danger);
+}
+
+/* 켜고 끄는 스위치 - <button role="switch" aria-checked> */
+.ot-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ot-space-2);
+  min-height: var(--ot-tap);
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.ot-switch::before {
+  content: '';
+  width: 40px;
+  height: 24px;
+  background: var(--ot-color-line) radial-gradient(circle at 12px 50%, #fff 9px, transparent 10px);
+  border-radius: 999px;
+}
+
+.ot-switch[aria-checked='true']::before {
+  background: var(--ot-color-danger) radial-gradient(circle at 28px 50%, #fff 9px, transparent 10px);
+}
+
+/* 확인 창 - <dialog class="ot-dialog"> */
+.ot-dialog {
+  max-width: 360px;
+  padding: var(--ot-space-6);
+  border: 0;
+  border-radius: var(--ot-radius-lg);
+  box-shadow: 0 8px 32px rgb(31 35 40 / 25%);
+}
+
+.ot-dialog::backdrop {
+  background: rgb(31 35 40 / 40%);
+}
+
+.ot-dialog__actions {
+  display: flex;
+  gap: var(--ot-space-2);
+  justify-content: flex-end;
+  margin-top: var(--ot-space-6);
+}
+
+/* ── 3부 손님 화면 ── */
+
+/* 언어 전환 */
+.ot-lang {
+  display: inline-flex;
+  border: 1px solid var(--ot-color-line);
+  border-radius: var(--ot-radius);
+  overflow: hidden;
+}
+
+.ot-lang > button {
+  min-height: 36px;
+  white-space: nowrap;
+  padding: 0 var(--ot-space-3);
+  font: inherit;
+  font-size: var(--ot-text-sm);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.ot-lang > button[aria-pressed='true'] {
+  font-weight: 700;
+  color: #fff;
+  background: var(--ot-color-primary);
+}
+
+/* 머리줄의 장바구니 링크 */
+.ot-cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ot-space-1);
+  min-height: var(--ot-tap);
+  padding: 0 var(--ot-space-2);
+  font-weight: 600;
+  color: var(--ot-color-text);
+  text-decoration: none;
+}
+
+.ot-cart-link__count {
+  min-width: 22px;
+  padding: 0 6px;
+  font-size: var(--ot-text-sm);
+  color: #fff;
+  text-align: center;
+  background: var(--ot-color-primary);
+  border-radius: 999px;
+}
+
+/* 분류 - 메뉴판 안의 구역 */
+.ot-category {
+  margin-top: var(--ot-space-6);
+}
+
+.ot-category__title {
+  margin-bottom: var(--ot-space-3);
+  font-size: var(--ot-text-lg);
+}
+
+.ot-menu-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 휴대폰에서 두 칸 - 사진이 먼저 보이는 카드 */
+  gap: var(--ot-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 메뉴 카드 - 사진이 위, 이름과 가격이 아래 · 카드 전체가 상세로 가는 링크 */
+.ot-menu-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: var(--ot-color-bg);
+  border: 1px solid var(--ot-color-line);
+  border-radius: var(--ot-radius-lg);
+}
+
+.ot-menu-card__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3; /* 비율을 정해 두어 사진이 늦게 와도 화면이 밀리지 않음 */
+  object-fit: cover;
+  background: var(--ot-color-photo);
+}
+
+/* 사진이 없는 메뉴 - 같은 자리에 이름의 첫 글자 (할매국밥 102) */
+.ot-menu-card__photo--none {
+  display: grid;
+  place-items: center;
+  font-size: var(--ot-text-xl);
+  font-weight: 700;
+  color: var(--ot-color-primary);
+}
+
+.ot-menu-card__body {
+  display: grid;
+  gap: 2px;
+  padding: var(--ot-space-2) var(--ot-space-3) var(--ot-space-3);
+}
+
+.ot-menu-card__name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.ot-menu-card__price {
+  color: var(--ot-color-muted);
+}
+
+/* 품절 배지는 사진 위에 */
+.ot-menu-card > .ot-badge {
+  position: absolute;
+  top: var(--ot-space-2);
+  right: var(--ot-space-2);
+  color: #ffffff;
+  background: var(--ot-color-text);
+  border-color: transparent;
+}
+
+.ot-menu-card--soldout .ot-menu-card__name,
+.ot-menu-card--soldout .ot-menu-card__price,
+.ot-menu-card--soldout .ot-menu-card__photo {
+  opacity: 0.5;
+}
+
+/* 작은 사진 - 장바구니 · 주문 현황 · 주문 카드의 줄 앞 */
+.ot-thumb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  background: var(--ot-color-photo);
+  border-radius: var(--ot-radius);
+}
+
+.ot-thumb--sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+/* 메뉴 상세 */
+.ot-detail__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3; /* 비율을 정해 두어 사진이 늦게 와도 화면이 밀리지 않음 */
+  object-fit: cover;
+  background: var(--ot-color-photo);
+  border-radius: var(--ot-radius-lg);
+}
+
+.ot-detail__name {
+  margin-top: var(--ot-space-4);
+  font-size: var(--ot-text-xl);
+}
+
+.ot-detail__price {
+  margin: var(--ot-space-1) 0 0;
+  font-size: var(--ot-text-lg);
+  color: var(--ot-color-muted);
+}
+
+.ot-detail__desc {
+  margin: var(--ot-space-3) 0 0;
+}
+
+/* 화면 아래에 붙는 동작 줄 - 담기 · 주문하기 */
+.ot-action-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: var(--ot-space-3);
+  align-items: center;
+  margin-top: var(--ot-space-6);
+  padding: var(--ot-space-3) 0;
+  background: var(--ot-color-bg);
+  border-top: 1px solid var(--ot-color-line);
+}
+
+.ot-action-bar > .ot-btn--primary {
+  flex: 1;
+}
+
+/* 장바구니 */
+.ot-cart-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ot-cart-item {
+  display: grid;
+  grid-template-columns: 44px 1fr auto; /* 작은 사진 · 이름 · 가격 */
+  align-items: center;
+  gap: var(--ot-space-2) var(--ot-space-3);
+  padding: var(--ot-space-4) 0;
+  border-bottom: 1px solid var(--ot-color-line);
+}
+
+.ot-cart-item__name {
+  font-weight: 700;
+}
+
+.ot-cart-item__price {
+  text-align: right;
+}
+
+.ot-cart-item--soldout .ot-thumb {
+  opacity: 0.5;
+}
+
+.ot-cart-item__controls {
+  display: flex;
+  grid-column: 2 / -1;
+  gap: var(--ot-space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ot-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--ot-space-4);
+  font-size: var(--ot-text-lg);
+  font-weight: 700;
+}
+
+.ot-total__note {
+  margin: var(--ot-space-1) 0 0;
+  font-size: var(--ot-text-sm);
+  color: var(--ot-color-muted);
+}
+
+/* 주문 현황의 단계 - <ol class="ot-steps">, 지금 단계에 aria-current="step" */
+.ot-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ot-space-2);
+  margin: var(--ot-space-6) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.ot-steps > li {
+  padding-top: var(--ot-space-3);
+  font-size: var(--ot-text-sm);
+  color: var(--ot-color-muted);
+  text-align: center;
+  border-top: 6px solid var(--ot-color-line);
+}
+
+.ot-steps > li.is-done {
+  color: var(--ot-color-text);
+  border-top-color: var(--ot-color-success);
+}
+
+.ot-steps > li[aria-current='step'] {
+  font-weight: 700;
+  color: var(--ot-color-text);
+  border-top-color: var(--ot-color-primary);
+}
+
+.ot-steps > li.is-done::before {
+  content: '✓ ';
+}
+
+/* 목록의 줄 - 주문 현황의 메뉴 · 합계 */
+.ot-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ot-lines > li {
+  display: flex;
+  gap: var(--ot-space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ot-space-2) 0;
+  border-bottom: 1px solid var(--ot-color-line);
+}
+
+.ot-lines__item {
+  display: flex;
+  gap: var(--ot-space-3);
+  align-items: center;
+  font-weight: 700;
+}
+
+.ot-meta {
+  margin: var(--ot-space-1) 0 0;
+  color: var(--ot-color-muted);
+}
+
+/* ── 4부 사장님 화면 ── */
+.ot-admin-header {
+  display: flex;
+  align-items: center;
+  gap: var(--ot-space-4);
+  min-height: var(--ot-header-h);
+  padding: 0 var(--ot-space-6);
+  color: #fff;
+  background: #24292f;
+}
+
+.ot-admin-header__title {
+  margin-right: var(--ot-space-4);
+  font-weight: 700;
+}
+
+.ot-admin-header nav {
+  display: flex;
+  gap: var(--ot-space-1);
+  margin-right: auto;
+}
+
+.ot-admin-header nav a {
+  padding: var(--ot-space-2) var(--ot-space-3);
+  color: #d0d7de;
+  text-decoration: none;
+  border-radius: var(--ot-radius);
+}
+
+.ot-admin-header nav a[aria-current='page'] {
+  color: #fff;
+  background: rgb(255 255 255 / 15%);
+}
+
+.ot-admin-header .ot-btn {
+  color: #fff;
+  background: transparent;
+  border-color: rgb(255 255 255 / 40%);
+}
+
+/* 로그인 카드 */
+.ot-login {
+  max-width: 380px;
+  margin: 10vh auto 0;
+  padding: var(--ot-space-8);
+  border: 1px solid var(--ot-color-line);
+  border-radius: var(--ot-radius-lg);
+  box-shadow: var(--ot-shadow);
+}
+
+.ot-login__title {
+  margin-bottom: var(--ot-space-6);
+  font-size: var(--ot-text-xl);
+  text-align: center;
+}
+
+/* 주문 보드 - 칸 셋 */
+.ot-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ot-space-4);
+  align-items: start;
+}
+
+.ot-board__column {
+  min-height: 320px;
+  padding: var(--ot-space-3);
+  background: var(--ot-color-surface);
+  border-radius: var(--ot-radius-lg);
+}
+
+.ot-board__title {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--ot-space-3);
+  font-size: var(--ot-text-md);
+}
+
+.ot-board__list {
+  display: grid;
+  gap: var(--ot-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 주문 카드 */
+.ot-order-card {
+  padding: var(--ot-space-3);
+  background: var(--ot-color-bg);
+  border: 1px solid var(--ot-color-line);
+  border-radius: var(--ot-radius);
+  box-shadow: var(--ot-shadow);
+}
+
+.ot-order-card__head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.ot-order-card__items {
+  display: grid;
+  gap: var(--ot-space-1);
+  margin: var(--ot-space-2) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ot-order-card__items > li {
+  display: flex;
+  gap: var(--ot-space-2);
+  align-items: center;
+}
+
+.ot-order-card__foot {
+  display: flex;
+  gap: var(--ot-space-2);
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--ot-text-sm);
+  color: var(--ot-color-muted);
+}
+
+.ot-order-card__actions {
+  display: flex;
+  gap: var(--ot-space-2);
+  margin-top: var(--ot-space-3);
+}
+
+.ot-order-card__actions > .ot-btn--primary {
+  flex: 1;
+}
+
+.ot-order-card.is-pending {
+  opacity: 0.7; /* 응답을 기다리는 중 - 낙관적 업데이트 */
+}
+
+/* 표 - 메뉴 관리 */
+.ot-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ot-table th,
+.ot-table td {
+  padding: var(--ot-space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--ot-color-line);
+}
+
+.ot-table th {
+  font-size: var(--ot-text-sm);
+  color: var(--ot-color-muted);
+}
+
+.ot-table td:has(> img) {
+  width: 72px;
+}
+
+.ot-table img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  background: var(--ot-color-photo);
+  border-radius: var(--ot-radius);
+}
+
+/* 연결 상태 - 선택 과제 S-2 */
+.ot-live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ot-space-1);
+  font-size: var(--ot-text-sm);
+}
+
+.ot-live::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--ot-color-success);
+  border-radius: 50%;
+}
+
+.ot-live--off::before {
+  background: var(--ot-color-danger);
+}
+
+/* 태블릿보다 좁으면 주문 보드를 한 줄로 */
+@media (max-width: 767px) {
+  .ot-board {
+    grid-template-columns: 1fr;
+  }
+
+  .ot-page--wide {
+    padding: var(--ot-space-4);
+  }
+}

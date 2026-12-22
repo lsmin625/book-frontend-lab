@@ -1,0 +1,24 @@
+/* 할매국밥 메뉴판 - 넓은 화면 시안(design.png)을 보고 AI Agent가 만든 스타일 */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2328; background: #f6f8fa; }
+h1, h2, h3, p { margin: 0; }
+
+.page { width: 960px; margin: 0 auto; padding: 24px 0; }
+
+.top { height: 64px; margin-bottom: 16px; }
+.top h1 { display: inline-block; font-size: 28px; line-height: 64px; }
+.cart { display: inline-block; margin-left: 811px; padding: 10px; border-radius: 8px; background: #7a3e12; color: #fff; vertical-align: middle; cursor: pointer; }
+.cart svg { display: block; }
+
+h2 { margin-bottom: 16px; font-size: 20px; }
+
+.card { float: left; width: 300px; margin: 0 30px 30px 0; padding: 16px; border: 1px solid #d0d7de; border-radius: 12px; background: #fff; }
+.card:nth-of-type(3n) { margin-right: 0; }
+.photo { height: 140px; margin-bottom: 12px; border-radius: 8px; background: #f3e2d3; color: #7a3e12; line-height: 140px; text-align: center; }
+.card h3 { font-size: 20px; }
+.desc { margin-top: 4px; color: #57606a; }
+.price { margin-top: 8px; font-size: 18px; font-weight: 700; }
+.add { margin-top: 12px; padding: 10px 0; border-radius: 8px; background: #7a3e12; color: #fff; text-align: center; cursor: pointer; }
+
+.order-bar { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; padding: 0 24px; background: #1f2328; color: #fff; line-height: 64px; }
+.order { float: right; margin-top: 12px; padding: 0 24px; border-radius: 8px; background: #e8590c; line-height: 40px; cursor: pointer; }

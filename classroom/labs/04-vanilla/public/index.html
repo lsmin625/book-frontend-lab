@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>골목분식 - OnTables</title>
+  <link rel="stylesheet" href="/menu.css">
+</head>
+<body>
+  <header>
+    <h1>골목분식</h1>
+    <p>3번 테이블</p>
+  </header>
+  <main>
+    <nav class="tabs" aria-label="메뉴 분류">
+      <button type="button" class="tab" data-category="snack" aria-pressed="true">분식</button>
+      <button type="button" class="tab" data-category="drinks" aria-pressed="false">음료</button>
+    </nav>
+    <ul class="menus" id="menus"></ul>
+
+    <section class="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">장바구니 <span id="count">0</span>개</h2>
+      <ul id="items"></ul>
+      <p class="total">합계 <strong id="total">0원</strong></p>
+      <button type="button" id="order">주문하기</button>
+      <p id="message" role="status"></p>
+    </section>
+  </main>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

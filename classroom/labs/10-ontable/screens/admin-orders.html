@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주문 보드 - 사장님 (A-2)</title>
+<link rel="stylesheet" href="ontable.css">
+</head>
+<!--
+시안: 사장님 주문 보드 /admin/stores/101/orders - requirements.md A-2
+- 칸 셋(접수 · 조리 중 · 서빙 완료), 칸 제목 옆에 개수
+- 주문 카드: 번호 · 테이블 · 메뉴와 수량 · 합계 · 지난 시간, 버튼(조리 시작 · 서빙 완료 · 취소) - 버튼 이름에 주문 번호(aria-label)
+- 2402번 카드(.is-pending): "서빙 완료"를 눌러 먼저 옮겼고 응답을 기다리는 중(낙관적 업데이트)
+- 위 오류 띠: 거절되어 되돌린 모습 - 서버의 message를 보임
+- 새 주문은 role="status"로 화면 낭독기가 읽음
+- 취소는 <dialog class="ot-dialog">로 한 번 더 묻기 - states.html
+-->
+<body>
+<header class="ot-admin-header">
+  <span class="ot-admin-header__title">골목분식</span>
+  <nav aria-label="사장님 메뉴"><a aria-current="page" href="admin-orders.html">주문 보드</a><a href="admin-menus.html">메뉴 관리</a></nav>
+  <span>골목분식 사장님</span>
+  <button class="ot-btn ot-btn--sm" type="button">로그아웃</button>
+</header>
+<main class="ot-page ot-page--wide">
+  <h1 class="ot-visually-hidden">주문 보드</h1>
+  <div class="ot-notice ot-notice--error" role="alert"><p>⚠ 2399번: 다른 화면에서 이미 취소한 주문입니다 - 원래 칸으로 되돌렸습니다</p></div>
+  <div class="ot-board">
+    <section class="ot-board__column" aria-labelledby="col-received">
+      <h2 class="ot-board__title" id="col-received"><span>접수</span><span class="ot-badge ot-badge--received">2</span></h2>
+      <ul class="ot-board__list">
+        <li class="ot-order-card">
+          <div class="ot-order-card__head"><span>2404번</span><span>7번 테이블</span></div>
+          <ul class="ot-order-card__items"><li><img class="ot-thumb ot-thumb--sm" src="photos/gimbap.svg" alt="" width="28" height="28">김밥 × 1</li><li><img class="ot-thumb ot-thumb--sm" src="photos/sikhye.svg" alt="" width="28" height="28">식혜 × 2</li></ul>
+          <div class="ot-order-card__foot"><span>₩8,000</span><span>방금</span></div>
+          <div class="ot-order-card__actions"><button class="ot-btn ot-btn--primary ot-btn--sm" type="button" aria-label="2404번 조리 시작">조리 시작</button><button class="ot-btn ot-btn--danger ot-btn--sm" type="button" aria-label="2404번 취소">취소</button></div>
+        </li>
+        <li class="ot-order-card">
+          <div class="ot-order-card__head"><span>2403번</span><span>2번 테이블</span></div>
+          <ul class="ot-order-card__items"><li><img class="ot-thumb ot-thumb--sm" src="photos/tteokbokki.svg" alt="" width="28" height="28">떡볶이 × 1</li></ul>
+          <div class="ot-order-card__foot"><span>₩5,000</span><span>2분 전</span></div>
+          <div class="ot-order-card__actions"><button class="ot-btn ot-btn--primary ot-btn--sm" type="button" aria-label="2403번 조리 시작">조리 시작</button><button class="ot-btn ot-btn--danger ot-btn--sm" type="button" aria-label="2403번 취소">취소</button></div>
+        </li>
+      </ul>
+    </section>
+    <section class="ot-board__column" aria-labelledby="col-cooking">
+      <h2 class="ot-board__title" id="col-cooking"><span>조리 중</span><span class="ot-badge ot-badge--cooking">2</span></h2>
+      <ul class="ot-board__list">
+        <li class="ot-order-card is-pending">
+          <div class="ot-order-card__head"><span>2402번</span><span>5번 테이블</span></div>
+          <ul class="ot-order-card__items"><li><img class="ot-thumb ot-thumb--sm" src="photos/eomuk.svg" alt="" width="28" height="28">어묵 × 2</li></ul>
+          <div class="ot-order-card__foot"><span>₩6,000</span><span>6분 전</span></div>
+          <div class="ot-order-card__actions"><button class="ot-btn ot-btn--primary ot-btn--sm" type="button" aria-label="2402번 서빙 완료">서빙 완료</button><button class="ot-btn ot-btn--danger ot-btn--sm" type="button" aria-label="2402번 취소">취소</button></div>
+        </li>
+        <li class="ot-order-card">
+          <div class="ot-order-card__head"><span>2401번</span><span>3번 테이블</span></div>
+          <ul class="ot-order-card__items"><li><img class="ot-thumb ot-thumb--sm" src="photos/tteokbokki.svg" alt="" width="28" height="28">떡볶이 × 2</li><li><img class="ot-thumb ot-thumb--sm" src="photos/sikhye.svg" alt="" width="28" height="28">식혜 × 1</li></ul>
+          <div class="ot-order-card__foot"><span>₩12,000</span><span>12분 전</span></div>
+          <div class="ot-order-card__actions"><button class="ot-btn ot-btn--primary ot-btn--sm" type="button" aria-label="2401번 서빙 완료">서빙 완료</button><button class="ot-btn ot-btn--danger ot-btn--sm" type="button" aria-label="2401번 취소">취소</button></div>
+        </li>
+      </ul>
+    </section>
+    <section class="ot-board__column" aria-labelledby="col-served">
+      <h2 class="ot-board__title" id="col-served"><span>서빙 완료</span><span class="ot-badge ot-badge--served">1</span></h2>
+      <ul class="ot-board__list">
+        <li class="ot-order-card">
+          <div class="ot-order-card__head"><span>2400번</span><span>1번 테이블</span></div>
+          <ul class="ot-order-card__items"><li><img class="ot-thumb ot-thumb--sm" src="photos/gimbap.svg" alt="" width="28" height="28">김밥 × 2</li></ul>
+          <div class="ot-order-card__foot"><span>₩8,000</span><span>25분 전</span></div>
+          
+        </li>
+      </ul>
+    </section>
+  </div>
+  <p class="ot-visually-hidden" role="status">새 주문 2404번</p>
+</main>
+</body>
+</html>

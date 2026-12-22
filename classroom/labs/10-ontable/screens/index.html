@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnTables 화면 시안</title>
+<link rel="stylesheet" href="ontable.css">
+</head>
+<!--
+시안 모음 - 브라우저로 이 파일을 열면 모든 화면을 한눈에 봄
+-->
+<body>
+<main class="ot-page ot-page--wide">
+  <h1>OnTables 화면 시안</h1>
+  <p class="ot-meta">모든 화면은 ontable.css 하나로 그림 - 손님 화면은 휴대폰(390px), 사장님 화면은 태블릿 이상(1024px)으로 봄. 각 파일 맨 위의 주석에 화면의 규칙</p>
+  <h2 style="margin:24px 0 12px">손님</h2>
+  <div style="display:flex;gap:16px;flex-wrap:wrap">
+    <figure style="margin:0"><iframe src="customer-menu.html" title="메뉴판 (C-1)" width="390" height="700" style="border:1px solid #d0d7de;border-radius:12px"></iframe><figcaption><a href="customer-menu.html">메뉴판 (C-1)</a></figcaption></figure>
+    <figure style="margin:0"><iframe src="customer-detail.html" title="메뉴 상세 (C-2)" width="390" height="700" style="border:1px solid #d0d7de;border-radius:12px"></iframe><figcaption><a href="customer-detail.html">메뉴 상세 (C-2)</a></figcaption></figure>
+    <figure style="margin:0"><iframe src="customer-cart.html" title="장바구니 (C-3 · C-4)" width="390" height="700" style="border:1px solid #d0d7de;border-radius:12px"></iframe><figcaption><a href="customer-cart.html">장바구니 (C-3 · C-4)</a></figcaption></figure>
+    <figure style="margin:0"><iframe src="customer-order.html" title="주문 현황 (C-5)" width="390" height="700" style="border:1px solid #d0d7de;border-radius:12px"></iframe><figcaption><a href="customer-order.html">주문 현황 (C-5)</a></figcaption></figure>
+  </div>
+  <h2 style="margin:24px 0 12px">사장님</h2>
+  <div style="display:flex;gap:16px;flex-wrap:wrap">
+    <figure style="margin:0"><iframe src="admin-login.html" title="로그인 (A-1)" width="1024" height="560" style="border:1px solid #d0d7de;border-radius:12px"></iframe><figcaption><a href="admin-login.html">로그인 (A-1)</a></figcaption></figure>
+    <figure style="margin:0"><iframe src="admin-orders.html" title="주문 보드 (A-2)" width="1024" height="560" style="border:1px solid #d0d7de;border-radius:12px"></iframe><figcaption><a href="admin-orders.html">주문 보드 (A-2)</a></figcaption></figure>
+    <figure style="margin:0"><iframe src="admin-menus.html" title="메뉴 관리 (A-3)" width="1024" height="560" style="border:1px solid #d0d7de;border-radius:12px"></iframe><figcaption><a href="admin-menus.html">메뉴 관리 (A-3)</a></figcaption></figure>
+  </div>
+  <h2 style="margin:24px 0 12px">상태</h2>
+  <p><a href="states.html">상태마다의 모습</a> - 불러오는 중 · 실패 · 비어 있음 · 알림 · 확인 창</p>
+</main>
+</body>
+</html>
