@@ -1,4 +1,4 @@
-// 실습 03-layout 서버 - Node 내장 모듈만 사용 (npm install 불필요)
+// 실습 02-layout 서버 - Node 내장 모듈만 사용 (npm install 불필요)
 // 실행: node server.mjs → http://localhost:3000
 // 화면 파일(public/)을 그대로 내주고, 메뉴 등록 폼이 보낸 값을 받아 보여 줌 - 이 파일은 고치지 않음
 import { createServer } from 'node:http'

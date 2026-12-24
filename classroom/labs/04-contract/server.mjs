@@ -1,4 +1,4 @@
-// 실습 02-contract 서버 - Node 내장 모듈만 사용 (npm install 불필요)
+// 실습 04-contract 서버 - Node 내장 모듈만 사용 (npm install 불필요)
 // 실행: node server.mjs → http://localhost:3000
 //       node server.mjs --short-session → 선택 단계: 사장님의 로그인이 30초 뒤에 풀림
 // 서버 API는 이미 구현되어 있다고 가정 - 명세는 openapi.yaml, 이 파일은 고치지 않음

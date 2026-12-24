@@ -1,4 +1,4 @@
-# 화면에서는 멀쩡한 메뉴판 (07-ssr)
+# 화면에서는 멀쩡한 메뉴판 (08-ssr)
 
 이 폴더에서 Part 7 메타 프레임워크 실습을 진행한다. 결과물은 서버가 보낸 HTML에 메뉴와 가게마다의 제목이 들어 있고 Console이 깨끗한 가게 메뉴판이다.
 
@@ -25,7 +25,7 @@
 2. VS Code 터미널에서 고른 틀의 폴더로 이동해 패키지를 받고 개발 서버를 켠다.
 
    ```bash
-   cd classroom/labs/07-ssr/nuxt      # Next.js를 고른 사람은 07-ssr/next
+   cd classroom/labs/08-ssr/nuxt      # Next.js를 고른 사람은 08-ssr/next
    npm ci
    npm run dev
    ```

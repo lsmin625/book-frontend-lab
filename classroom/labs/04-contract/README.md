@@ -1,4 +1,4 @@
-# 명세와 어긋난 주문 화면 (02-contract)
+# 명세와 어긋난 주문 화면 (04-contract)
 
 이 폴더에서 Part 2 실습을 진행한다. 결과물은 API 명세대로 동작하는 주문 화면(`public/` 폴더의 파일)이다.
 
@@ -19,7 +19,7 @@
 2. VS Code 터미널에서 이 폴더로 이동해 실습 서버를 켠다. 설치는 필요 없다.
 
    ```bash
-   cd classroom/labs/02-contract
+   cd classroom/labs/04-contract
    node server.mjs
    ```
 
@@ -32,7 +32,7 @@
 6. 새 터미널을 열어 같은 폴더에서 자신의 AI Agent를 실행하고, 직접 작성한 지시문을 입력한다.
 
    ```bash
-   cd classroom/labs/02-contract
+   cd classroom/labs/04-contract
    claude      # 또는 codex, kiro-cli
    ```
 

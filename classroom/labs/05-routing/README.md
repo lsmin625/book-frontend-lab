@@ -1,4 +1,4 @@
-# 눌러서 갈 때만 멀쩡한 주문 앱 (06-routing)
+# 눌러서 갈 때만 멀쩡한 주문 앱 (05-routing)
 
 이 폴더에서 Part 6의 실습을 진행한다. 결과물은 주소를 직접 치거나 새로 고쳐도 무너지지 않는 골목분식 주문 앱이다.
 
@@ -25,7 +25,7 @@
 2. VS Code 터미널에서 고른 프레임워크의 폴더로 이동해 설치하고 개발 서버를 켠다.
 
    ```bash
-   cd classroom/labs/06-routing/vue      # React를 고른 사람은 06-routing/react
+   cd classroom/labs/05-routing/vue      # React를 고른 사람은 05-routing/react
    npm ci
    npm run dev
    ```

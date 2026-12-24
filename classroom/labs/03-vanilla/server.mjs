@@ -1,4 +1,4 @@
-// 실습 04-vanilla 서버 - Node 내장 모듈만 사용 (npm install 불필요)
+// 실습 03-vanilla 서버 - Node 내장 모듈만 사용 (npm install 불필요)
 // 실행: node server.mjs → http://localhost:3000
 // 화면 파일(public/)과 골목분식(가게 번호 101)의 API를 제공 - 이 파일은 고치지 않음
 import { createServer } from 'node:http'

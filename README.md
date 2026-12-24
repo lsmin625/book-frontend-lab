@@ -29,7 +29,7 @@
 |---|---|
 | `classroom/SETUP.md` | 실습 환경 구성 가이드 |
 | `classroom/check-env.mjs` | 환경 점검 스크립트 |
-| `classroom/labs/` | 실습 폴더 - Part마다 하나 |
+| `classroom/labs/` | 실습 폴더 - 실습마다 하나 |
 | `classroom/templates/ai-session-kit/` | 세션 진행 관리 킷 - 지침 파일 · 진행 기록 · 결정 기록 · 작업 이력 · 명세의 템플릿 |
 
 ## 실습
@@ -38,16 +38,17 @@
 |---|---|---|
 | [`00-introduction`](classroom/labs/00-introduction) | 첫 웹 페이지 지시 | 0 오리엔테이션 |
 | [`01-diagnosis`](classroom/labs/01-diagnosis) | 빈 메뉴판 진단과 재지시 | 1 브라우저와 웹 |
-| [`02-contract`](classroom/labs/02-contract) | 명세와 어긋난 주문 화면 | 2 프론트엔드와 백엔드 |
-| [`03-layout`](classroom/labs/03-layout) | 내 모니터에서만 맞는 메뉴판 | 3 HTML · CSS |
-| [`04-vanilla`](classroom/labs/04-vanilla) | 한 번만 맞는 장바구니 | 4 JavaScript |
-| [`05-setup`](classroom/labs/05-setup) | 개발 서버에서만 되는 프로젝트 | 5 프론트엔드 구현 방식 |
-| [`06-routing`](classroom/labs/06-routing) | 눌러서 갈 때만 멀쩡한 주문 앱 (`vue` · `react`) | 6 프레임워크 핵심 개념 |
-| [`07-ssr`](classroom/labs/07-ssr) | 화면에서는 멀쩡한 메뉴판 (`nuxt` · `next`) | 7 프레임워크 실전 |
-| [`08-components`](classroom/labs/08-components) | 이름 없이 적힌 사장님의 메모 (`vue` · `react`) | 8 UI 컴포넌트와 인터랙션 |
+| [`02-layout`](classroom/labs/02-layout) | 내 모니터에서만 맞는 메뉴판 | 3 HTML · CSS |
+| [`03-vanilla`](classroom/labs/03-vanilla) | 한 번만 맞는 장바구니 | 4 JavaScript |
+| [`04-contract`](classroom/labs/04-contract) | 명세와 어긋난 주문 화면 | 2 프론트엔드와 백엔드 |
+| [`05-routing`](classroom/labs/05-routing) | 눌러서 갈 때만 멀쩡한 주문 앱 (`vue` · `react`) | 6 프레임워크 핵심 개념 |
+| [`06-setup`](classroom/labs/06-setup) | 개발 서버에서만 되는 프로젝트 | 5 프론트엔드 구현 방식 |
+| [`07-components`](classroom/labs/07-components) | 이름 없이 적힌 사장님의 메모 (`vue` · `react`) | 8 UI 컴포넌트와 인터랙션 |
+| [`08-ssr`](classroom/labs/08-ssr) | 화면에서는 멀쩡한 메뉴판 (`nuxt` · `next`) | 7 프레임워크 실전 |
 | [`09-spec`](classroom/labs/09-spec) | 주문을 보내는 장바구니 (`vue` · `react`) | 9 AI Agent와 협업하기 |
 | [`10-ontable`](classroom/labs/10-ontable) | 종합 실습 - 요구사항 · 화면 시안 · API 명세로 서비스를 처음부터 구현 | 10 종합 실습 |
 
+- 폴더 이름 앞의 번호는 책 《AI Agent로 구현하는 프론트엔드》에서 실습이 나오는 순서입니다. 강의의 Part는 표의 마지막 칸으로 찾습니다.
 - Part 6 이후의 실습은 Vue와 React(Part 7은 Nuxt와 Next.js) 가운데 고른 쪽 폴더에서만 `npm ci`를 실행합니다.
 - 실습을 처음 상태로 되돌리는 방법은 실습 폴더마다의 `README.md`에 있습니다.
 

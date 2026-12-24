@@ -154,7 +154,7 @@ kiro-cli        # 처음 실행 시 브라우저로 로그인
 
 `--version` 출력과 첫 실행 시 로그인까지 마치면 된다. 첫 지시는 강의 첫날 실습(00-introduction)에서 실습 저장소의 `classroom/labs/00-introduction/` 폴더에서 함께 해 본다.
 
-> 모든 실습은 실습 폴더(`classroom/labs/<Part 두 자리>-<실습명>/`, 예: `classroom/labs/00-introduction`)로 이동한 뒤 그 폴더에서 Agent를 실행한다. VS Code는 실습 저장소 루트(`frontend-lab`)에 연다.
+> 모든 실습은 실습 폴더(`classroom/labs/<번호 두 자리>-<실습명>/`, 예: `classroom/labs/00-introduction`)로 이동한 뒤 그 폴더에서 Agent를 실행한다. VS Code는 실습 저장소 루트(`frontend-lab`)에 연다.
 
 ---
 
@@ -222,5 +222,5 @@ node classroom/check-env.mjs
 | 로그인 창이 열리지 않음 (WSL, 원격 PC) | 터미널에 표시되는 URL을 브라우저에 직접 붙여넣기 |
 | `npm install` 이 매우 느리거나 멈춤 | 네트워크 차단·VPN·프록시 → 4장 확인 |
 | `localhost:5173` 접속 안 됨 | 개발 서버가 꺼져 있거나 포트 사용 중 → 터미널 로그 확인 |
-| 실습 주소에 다른 화면이 뜨거나 포트 사용 중 오류 | 앞에서 켠 실습 서버가 같은 포트로 남아 있음 → 그 터미널에서 `Ctrl + C`로 끈 뒤 다시 실행 (Part 7의 `07-ssr`은 3000 · 3001 · 4000번 포트 사용) |
+| 실습 주소에 다른 화면이 뜨거나 포트 사용 중 오류 | 앞에서 켠 실습 서버가 같은 포트로 남아 있음 → 그 터미널에서 `Ctrl + C`로 끈 뒤 다시 실행 (Part 7의 `08-ssr`은 3000 · 3001 · 4000번 포트 사용) |
 | WSL에서 작업이 매우 느림 | `/mnt/c/` 아래에서 작업 → WSL 홈(`~/`)으로 이동 |

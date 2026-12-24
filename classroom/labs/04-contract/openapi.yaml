@@ -1,4 +1,4 @@
-# OnTables API 명세 (실습 02-contract용 발췌) - OpenAPI 형식
+# OnTables API 명세 (실습 04-contract용 발췌) - OpenAPI 형식
 # 화면은 이 명세대로 요청하고 응답을 읽는다. 서버는 이미 이 명세대로 동작한다
 openapi: 3.1.0
 info:

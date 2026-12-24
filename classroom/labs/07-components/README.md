@@ -1,4 +1,4 @@
-# 이름 없이 적힌 사장님의 메모 (08-components)
+# 이름 없이 적힌 사장님의 메모 (07-components)
 
 이 폴더에서 Part 8의 실습을 진행한다. 결과물은 컴포넌트의 이름과 동작으로 다시 지시해 고친 골목분식의 메뉴 관리 화면이다.
 
@@ -26,7 +26,7 @@
 2. VS Code 터미널에서 고른 프레임워크의 폴더로 이동해 설치하고 개발 서버를 켠다.
 
    ```bash
-   cd classroom/labs/08-components/vue      # React를 고른 사람은 08-components/react
+   cd classroom/labs/07-components/vue      # React를 고른 사람은 07-components/react
    npm ci
    npm run dev
    ```

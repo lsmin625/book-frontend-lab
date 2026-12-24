@@ -1,4 +1,4 @@
-/* 골목분식 메뉴판 - 실습 04-vanilla */
+/* 골목분식 메뉴판 - 실습 03-vanilla */
 :root { color-scheme: light dark; --line: #8c959f66; --accent: #c2410c; }
 * { box-sizing: border-box; }
 body { margin: 0 auto; padding: 1rem; max-width: 40rem; font-family: system-ui, sans-serif; line-height: 1.5; }
