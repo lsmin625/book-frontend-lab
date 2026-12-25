@@ -14,9 +14,9 @@ const types = {
   '.svg': 'image/svg+xml; charset=utf-8',
 }
 const menus = [
-  { id: 1, name: '떡볶이', price: 5000 },
-  { id: 2, name: '김밥', price: 4000 },
-  { id: 3, name: '어묵', price: 3000 },
+  { id: 1, name: { ko: '떡볶이', en: 'Tteokbokki' }, price: 5000 },
+  { id: 2, name: { ko: '김밥', en: 'Gimbap' }, price: 4000 },
+  { id: 3, name: { ko: '어묵', en: 'Fish Cake Skewers' }, price: 3000 },
 ]
 
 createServer(async (req, res) => {

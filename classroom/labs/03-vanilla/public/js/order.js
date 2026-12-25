@@ -10,7 +10,7 @@ export async function order() {
   const response = await fetch('/api/stores/101/orders', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ table: 3, items: cart.items.map((item) => ({ menuId: item.menuId, quantity: item.quantity })) }),
+    body: JSON.stringify({ table: 3, items: cart.items.map((item) => ({ menuId: item.menuId, qty: item.qty })) }),
   })
   await response.json()
   clearCart()

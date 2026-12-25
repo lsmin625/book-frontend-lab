@@ -12,7 +12,7 @@ export function drawMenus(menus, category) {
 
     const name = document.createElement('span')
     name.className = 'name'
-    name.textContent = menu.name
+    name.textContent = menu.name.ko
 
     const price = document.createElement('span')
     price.textContent = `${menu.price}원`

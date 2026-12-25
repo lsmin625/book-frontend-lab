@@ -16,11 +16,11 @@ const types = {
 
 // 메뉴: 순대는 품절. 어묵은 메뉴판을 연 뒤에 품절된 메뉴 - 목록에는 주문할 수 있다고 나오지만 주문하면 거절
 const menus = [
-  { id: 1, category: 'snack', name: '떡볶이', price: 5000, soldOut: false },
-  { id: 2, category: 'snack', name: '김밥', price: 4000, soldOut: false },
-  { id: 3, category: 'snack', name: '어묵', price: 3000, soldOut: false },
-  { id: 4, category: 'snack', name: '순대', price: 5000, soldOut: true },
-  { id: 5, category: 'drinks', name: '식혜', price: 2000, soldOut: false },
+  { id: 1, category: 'snack', name: { ko: '떡볶이', en: 'Tteokbokki' }, price: 5000, soldOut: false },
+  { id: 2, category: 'snack', name: { ko: '김밥', en: 'Gimbap' }, price: 4000, soldOut: false },
+  { id: 3, category: 'snack', name: { ko: '어묵', en: 'Fish Cake Skewers' }, price: 3000, soldOut: false },
+  { id: 4, category: 'snack', name: { ko: '순대', en: 'Sundae (Korean Sausage)' }, price: 5000, soldOut: true },
+  { id: 5, category: 'drinks', name: { ko: '식혜', en: 'Sikhye (Sweet Rice Drink)' }, price: 2000, soldOut: false },
 ]
 const justSoldOut = 3
 let orders = 0 // 받은 주문 수
@@ -41,11 +41,11 @@ async function api(req, res, url) {
     for await (const chunk of req) raw += chunk
     await wait(1500)
     const items = JSON.parse(raw || '{}').items ?? []
-    const ordered = items.map((item) => ({ menu: menus.find((menu) => menu.id === item.menuId), quantity: Number(item.quantity) }))
+    const ordered = items.map((item) => ({ menu: menus.find((menu) => menu.id === item.menuId), qty: Number(item.qty) }))
     const soldOut = ordered.find(({ menu }) => menu?.soldOut || menu?.id === justSoldOut)
-    if (soldOut) return json(res, 409, { code: 'SOLD_OUT', message: `품절된 메뉴입니다: ${soldOut.menu.name}` })
+    if (soldOut) return json(res, 409, { code: 'SOLD_OUT', message: `품절된 메뉴입니다: ${soldOut.menu.name.ko}` })
     orders = orders + 1
-    const total = ordered.reduce((sum, { menu, quantity }) => sum + (menu?.price ?? 0) * quantity, 0)
+    const total = ordered.reduce((sum, { menu, qty }) => sum + (menu?.price ?? 0) * qty, 0)
     console.log(`  받은 주문 ${orders}건째 - 합계 ${total}원`)
     return json(res, 201, { id: orders, status: '접수', total })
   }

@@ -12,7 +12,7 @@ async function draw() {
     list.replaceChildren(...menus.map((menu) => {
       const li = document.createElement('li')
       const name = document.createElement('span')
-      name.textContent = `${menu.name} ${won.format(menu.price)}`
+      name.textContent = `${menu.name.ko} ${won.format(menu.price)}`
       const button = document.createElement('button')
       button.type = 'button'
       button.textContent = '담기'

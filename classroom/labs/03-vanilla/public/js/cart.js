@@ -5,9 +5,9 @@ export let cart = { items: [] }
 export function addToCart(menu) {
   const found = cart.items.find((item) => item.menuId === menu.id)
   if (found) {
-    found.quantity = found.quantity + 1
+    found.qty = found.qty + 1
   } else {
-    cart.items.push({ menuId: menu.id, name: menu.name, price: menu.price, quantity: 1 })
+    cart.items.push({ menuId: menu.id, name: menu.name.ko, price: menu.price, qty: 1 })
   }
   saveCart()
   drawCart()
@@ -20,7 +20,7 @@ export function clearCart() {
 }
 
 function changeQuantity(item, value) {
-  item.quantity = value
+  item.qty = value
   saveCart()
   drawCart()
 }
@@ -37,8 +37,8 @@ export function restoreCart() {
 }
 
 export function drawCart() {
-  const count = cart.items.reduce((sum, item) => sum + item.quantity, 0)
-  const total = cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  const count = cart.items.reduce((sum, item) => sum + item.qty, 0)
+  const total = cart.items.reduce((sum, item) => sum + item.price * item.qty, 0)
 
   document.querySelector('#items').replaceChildren(...cart.items.map((item) => {
     const li = document.createElement('li')
@@ -50,7 +50,7 @@ export function drawCart() {
     const quantity = document.createElement('input')
     quantity.type = 'number'
     quantity.min = 1
-    quantity.value = item.quantity
+    quantity.value = item.qty
     quantity.setAttribute('aria-label', `${item.name} 수량`)
     quantity.addEventListener('change', () => changeQuantity(item, quantity.value))
 

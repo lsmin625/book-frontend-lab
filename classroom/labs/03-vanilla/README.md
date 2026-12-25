@@ -58,8 +58,8 @@
 
 | 메서드 | 경로 | 뜻 |
 |---|---|---|
-| GET | `/api/stores/101/menus` | 메뉴 목록 - `id` · `category`(`snack` · `drinks`) · `name` · `price` · `soldOut` |
-| POST | `/api/stores/101/orders` | 주문 등록 - 본문 `{ "table": 3, "items": [{ "menuId": 1, "quantity": 2 }] }`. 1.5초 뒤에 201 `{ "id", "status", "total" }`로 응답하고, 품절 메뉴가 들어 있으면 409 `{ "code": "SOLD_OUT", "message" }`로 거절한다. 합계는 서버가 계산한다 |
+| GET | `/api/stores/101/menus` | 메뉴 목록 - `id` · `category`(`snack` · `drinks`) · `name`(`{ ko, en }`, 화면은 한국어만 씀) · `price` · `soldOut` |
+| POST | `/api/stores/101/orders` | 주문 등록 - 본문 `{ "table": 3, "items": [{ "menuId": 1, "qty": 2 }] }`. 1.5초 뒤에 201 `{ "id", "status", "total" }`로 응답하고, 품절 메뉴가 들어 있으면 409 `{ "code": "SOLD_OUT", "message" }`로 거절한다. 합계는 서버가 계산한다 |
 | GET | `/api/stores/101/orders` | 서버가 받은 주문 수 `{ "count" }` (확인용) |
 | DELETE | `/api/stores/101/orders` | 받은 주문 수를 0으로 (확인용) |
 

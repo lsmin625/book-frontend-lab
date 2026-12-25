@@ -5,7 +5,7 @@ const API = 'http://localhost:3000'
 
 export interface Menu {
   id: number
-  name: string
+  name: { ko: string; en: string }
   price: number
 }
 

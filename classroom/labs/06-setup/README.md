@@ -54,7 +54,7 @@
 
 | 메서드 | 경로 | 응답 |
 |---|---|---|
-| GET | `/api/stores/101/menus` | 메뉴 목록 - `[{ "id": 1, "name": "떡볶이", "price": 5000 }, …]` |
+| GET | `/api/stores/101/menus` | 메뉴 목록 - `[{ "id": 1, "name": { "ko": "떡볶이", "en": "Tteokbokki" }, "price": 5000 }, …]` |
 
 ## 검증 포인트
 
