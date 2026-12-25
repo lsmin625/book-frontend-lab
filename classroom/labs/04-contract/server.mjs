@@ -31,7 +31,7 @@ const orders = [] // 서버에 기록된 주문 (서버를 끄면 사라짐)
 const handled = new Map() // 멱등성: 이미 처리한 멱등 키 → 그때 만든 주문
 const owners = [
   { id: 'owner101', password: 'golmok!23', name: '골목분식 사장님', storeId: 101 },
-  { id: 'owner102', password: 'gukbap!23', name: '할매국밥 사장님', storeId: 102 },
+  { id: 'owner102', password: 'halmae!23', name: '할매국밥 사장님', storeId: 102 },
 ]
 const sessions = new Map() // 세션 번호 → { owner, expires }
 

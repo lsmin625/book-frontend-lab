@@ -21,9 +21,9 @@
 | 프레임워크와 언어 | 무엇으로 화면을 만들까 - 익숙한 것인가, 새로 배울 것인가 | 없음 - 자유 (N-1) | Vue · React, Nuxt · Next.js, JavaScript · TypeScript (Part 5 · 6 · 7) |
 | 렌더링 방식 | 화면마다 HTML을 어디서 언제 만들까 | 메뉴판 · 메뉴 상세는 처음 받는 HTML에 메뉴, 품절은 요청마다 최신 (N-2) | CSR · SSR · SSG · ISR (Part 5 · 7) |
 | 스타일 | 표준 CSS를 그대로 쓸까, 다른 방식으로 옮길까 | 시안과 같은 모양 · 토큰 값 (N-8) | 전역 CSS · 컴포넌트 범위 스타일 · CSS Modules · Sass · Tailwind (Part 3 · 6) |
-| 상태와 서버 데이터 | 장바구니 · 로그인 · 받아 온 데이터를 어디에 둘까 | 가게별 장바구니 · 탭을 닫으면 로그아웃 (C-3 · A-1 · N-6) | localStorage · sessionStorage, Pinia · Zustand · Context, TanStack Query (Part 1 · 6 · 7) |
+| 상태와 서버 데이터 | 장바구니 · 로그인 · 받아 온 데이터를 어디에 둘까 | 가게별 장바구니 · 새로 고쳐도 남는 로그인, 저장소에 로그인 값을 두지 않음 (C-3 · A-1 · N-6) | localStorage · 세션 쿠키, Pinia · Zustand · Context, TanStack Query (Part 1 · 6 · 7) |
 | 다국어 | 화면 문구의 번역을 어디에 두고 어떻게 바꿀까 | 빠진 번역 키를 검사가 잡음 (C-6) | vue-i18n · i18next (Part 7) |
-| 목업 서버 | 명세대로 답하는 서버를 어디에 어떻게 둘까 | 상태를 기억 · 첫 HTML에서도 답함 · 배포한 화면에서도 동작 (7장) | 메타 프레임워크의 서버 라우트 · MSW · 따로 켜는 목업 서버 (Part 6 · 7 · 8) |
+| 목업 서버 | 명세대로 답하는 서버를 어디에 어떻게 둘까 | 상태를 기억 · 첫 HTML에서도 답함 · `HttpOnly` 쿠키를 심음 · 배포한 화면에서도 동작 (7장) | 메타 프레임워크의 서버 라우트 · MSW · 따로 켜는 목업 서버 (Part 6 · 7 · 8) |
 | 테스트 | 어떤 완료 기준을 어떤 테스트로 확인할까 | 주문 흐름 하나는 처음부터 끝까지 (N-9) | Vitest · Testing Library · Playwright (Part 8) |
 | 검사와 CI | 무엇을 한 명령으로 묶고 어디서 자동으로 돌릴까 | 명령 하나 · 푸시마다 (N-10) | ESLint · Prettier · GitHub Actions (Part 8 · 9) |
 | 배포하는 곳 | 어디에 올려야 목업 서버까지 동작할까 | 누구나 열 수 있는 주소 (N-11) | Vercel · Netlify · Cloudflare (Part 5 · 7) |

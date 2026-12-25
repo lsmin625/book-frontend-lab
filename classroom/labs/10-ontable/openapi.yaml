@@ -10,9 +10,9 @@ info:
     개발과 시연은 이 명세로 만든 목업 서버로 한다 - 목업 서버의 동작 요구는 requirements.md 7장.
 
     - 가격 · 합계: 원 단위 정수. 합계는 서버가 메뉴 가격으로 계산한다 - 화면이 보낸 값을 믿지 않는다.
-    - 시각: ISO 8601 UTC 문자열. 화면이 손님의 언어와 시간대에 맞춰 표시한다.
+    - 시각: ISO 8601 UTC 문자열. 화면이 손님의 언어와 가게의 시간대(Asia/Seoul)에 맞춰 표시한다.
     - 오류: 모든 오류 응답의 본문은 Error 스키마다. 화면은 `code`로 유형을 나누고 `message`는 사람이 읽는 문구다.
-    - 사장님 API: 로그인에서 받은 토큰을 `Authorization: Bearer <토큰>` 헤더로 보낸다.
+    - 사장님 API: 로그인하면 서버가 세션 번호를 `HttpOnly` 쿠키(`sid`)로 심고, 브라우저가 요청마다 함께 보낸다. 화면의 코드는 세션 번호를 읽거나 보관하지 않는다.
 servers:
   - url: /api
     description: 화면과 같은 출처
@@ -22,7 +22,7 @@ tags:
   - name: auth
     description: 사장님 로그인
   - name: admin
-    description: 사장님 - 토큰 필요, 자기 가게만
+    description: 사장님 - 로그인 필요, 자기 가게만
   - name: optional
     description: 선택 과제 (requirements.md 5장)
 
@@ -196,13 +196,17 @@ paths:
             example: { id: owner101, password: 'golmok!23' }
       responses:
         '200':
-          description: 로그인됨
+          description: 로그인됨 - 세션 쿠키를 심음
+          headers:
+            Set-Cookie:
+              description: 세션 번호 - 만료 시각을 두지 않음
+              schema: { type: string }
+              example: sid=3f9c1e; Path=/; HttpOnly; SameSite=Lax
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/LoginResult'
               example:
-                token: mock-token-owner101
                 owner: { id: owner101, name: 골목분식 사장님, storeId: 101 }
         '401':
           description: 아이디나 비밀번호가 틀림
@@ -212,13 +216,49 @@ paths:
                 $ref: '#/components/schemas/Error'
               example: { code: LOGIN_FAILED, message: 아이디나 비밀번호가 맞지 않습니다 }
 
+  /auth/me:
+    get:
+      tags: [auth]
+      operationId: getMe
+      summary: 로그인한 사장님
+      description: 화면을 새로 고친 뒤 로그인한 사장님을 다시 알아낼 때 쓴다.
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: 로그인한 사장님
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResult'
+              example:
+                owner: { id: owner101, name: 골목분식 사장님, storeId: 101 }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /auth/logout:
+    post:
+      tags: [auth]
+      operationId: logout
+      summary: 로그아웃
+      description: 서버의 세션을 끝내고 쿠키를 지운다. 로그인하지 않았어도 204다.
+      security: []
+      responses:
+        '204':
+          description: 로그아웃됨
+          headers:
+            Set-Cookie:
+              description: 쿠키를 지움
+              schema: { type: string }
+              example: sid=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0
+
   /admin/stores/{storeId}/orders:
     get:
       tags: [admin]
       operationId: getAdminOrders
       summary: 주문 목록 (최근 순)
       security:
-        - bearerAuth: []
+        - sessionCookie: []
       parameters:
         - $ref: '#/components/parameters/StoreId'
         - name: status
@@ -254,7 +294,7 @@ paths:
       summary: 주문 상태 바꾸기
       description: 접수(received) → 조리 중(cooking) → 서빙 완료(served) 순서로만 바뀐다. 취소(canceled)는 서빙 전까지만.
       security:
-        - bearerAuth: []
+        - sessionCookie: []
       parameters:
         - $ref: '#/components/parameters/StoreId'
         - $ref: '#/components/parameters/OrderId'
@@ -301,7 +341,7 @@ paths:
       summary: 메뉴 수정 (품절 포함 - 바꿀 값만)
       description: 필수 기능에서는 품절 `{ soldOut }`만 쓴다. 다른 값의 수정은 선택 과제 S-1.
       security:
-        - bearerAuth: []
+        - sessionCookie: []
       parameters:
         - $ref: '#/components/parameters/StoreId'
         - $ref: '#/components/parameters/MenuId'
@@ -338,7 +378,7 @@ paths:
       operationId: deleteMenu
       summary: 메뉴 삭제 (S-1)
       security:
-        - bearerAuth: []
+        - sessionCookie: []
       parameters:
         - $ref: '#/components/parameters/StoreId'
         - $ref: '#/components/parameters/MenuId'
@@ -358,7 +398,7 @@ paths:
       operationId: createMenu
       summary: 메뉴 등록 (S-1)
       security:
-        - bearerAuth: []
+        - sessionCookie: []
       parameters:
         - $ref: '#/components/parameters/StoreId'
       requestBody:
@@ -390,7 +430,7 @@ paths:
       operationId: uploadMenuPhoto
       summary: 메뉴 사진 올리기 (S-1)
       security:
-        - bearerAuth: []
+        - sessionCookie: []
       parameters:
         - $ref: '#/components/parameters/StoreId'
         - $ref: '#/components/parameters/MenuId'
@@ -441,10 +481,10 @@ paths:
       summary: 새 주문 스트림 (S-2, 서버 전송 이벤트)
       description: |
         새 주문이 들어올 때마다 `order` 이벤트를 보낸다. 이벤트의 data는 Order JSON 한 줄이다.
-        브라우저의 EventSource는 헤더를 붙일 수 없으므로 토큰은 쿼리 `token`으로 보낸다(streamToken).
-        토큰이 틀리거나 다른 가게면 401 · 403으로 답하고 연결을 닫는다.
+        화면과 같은 출처이므로 브라우저의 EventSource도 세션 쿠키를 함께 보낸다.
+        로그인하지 않았거나 다른 가게면 401 · 403으로 답하고 연결을 닫는다.
       security:
-        - streamToken: []
+        - sessionCookie: []
       parameters:
         - $ref: '#/components/parameters/StoreId'
       responses:
@@ -465,15 +505,11 @@ paths:
 
 components:
   securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-      description: POST /auth/login의 token
-    streamToken:
+    sessionCookie:
       type: apiKey
-      in: query
-      name: token
-      description: 새 주문 스트림 전용 - EventSource는 헤더를 붙일 수 없어 같은 토큰을 쿼리로
+      in: cookie
+      name: sid
+      description: POST /auth/login이 심는 HttpOnly 쿠키
 
   parameters:
     StoreId:
@@ -602,9 +638,8 @@ components:
         storeId: { type: integer }
     LoginResult:
       type: object
-      required: [token, owner]
+      required: [owner]
       properties:
-        token: { type: string }
         owner: { $ref: '#/components/schemas/Owner' }
     Error:
       type: object
@@ -649,7 +684,7 @@ components:
           schema: { $ref: '#/components/schemas/Error' }
           example: { code: DUPLICATE_NAME, message: 같은 이름의 메뉴가 이미 있습니다, field: name }
     Unauthorized:
-      description: 토큰이 없거나 틀림 · 만료
+      description: 로그인하지 않음 · 세션이 끝남
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
