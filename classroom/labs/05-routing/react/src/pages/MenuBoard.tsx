@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
-import { formatPrice, getMenus } from '../api.ts'
+import { formatPrice, getMenus, menuName } from '../api.ts'
 import styles from './MenuBoard.module.css'
 
 export default function MenuBoard() {
@@ -13,7 +13,7 @@ export default function MenuBoard() {
     <>
       {menus.map((menu) => (
         <Link key={menu.id} className={styles.card} to={`/stores/101/menu/${menu.id}`}>
-          <span className={styles.name}>{menu.name}</span>
+          <span className={styles.name}>{menuName(menu)}</span>
           <span className={styles.price}>{formatPrice(menu.price)}</span>
           {menu.soldOut && <span className={styles.state}>품절</span>}
         </Link>

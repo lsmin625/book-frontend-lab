@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
-import { formatPrice, getMenu } from '../api.ts'
+import { formatPrice, getMenu, menuName } from '../api.ts'
 import { useCartStore } from '../stores/cart.ts'
 import styles from './MenuDetail.module.css'
 
@@ -16,7 +16,7 @@ export default function MenuDetail() {
       ) : (
         menu && (
           <section className={styles.detail}>
-            <h2 className={styles.name}>{menu.name}</h2>
+            <h2 className={styles.name}>{menuName(menu)}</h2>
             <p className={styles.price}>{formatPrice(menu.price)}</p>
             {menu.soldOut ? (
               <p className={styles.state}>품절</p>

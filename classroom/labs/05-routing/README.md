@@ -48,7 +48,11 @@
 |---|---|---|
 | GET | `/api/stores/101/menus` | 메뉴 목록 - 다섯(순대는 품절) |
 | GET | `/api/stores/101/menus/:id` | 메뉴 하나 - 없는 번호는 404 `{ "code": "MENU_NOT_FOUND", "message": "없는 메뉴입니다" }` |
-| POST | `/api/auth/login` | 사장님 로그인 - 본문 `{ id, password }`, 틀리면 401 |
+| POST | `/api/auth/login` | 사장님 로그인 - 본문 `{ id, password }`. 맞으면 세션 번호를 `HttpOnly` 쿠키로 보내고, 틀리면 401 |
+| GET | `/api/auth/me` | 로그인한 사장님 `{ owner }` - 로그인하지 않았으면 `null` |
+| POST | `/api/auth/logout` | 로그아웃 - 세션과 쿠키를 지운다 |
+
+메뉴의 `name`은 `{ ko, en }`이고 화면은 한국어만 쓴다. 로그인한 사장님은 앱이 시작할 때 서버에 물어 스토어에 담는다. 개발 서버를 다시 켜면 로그인이 풀린다.
 
 ## 검증 포인트
 

@@ -1,30 +1,23 @@
 import { defineStore } from 'pinia'
-import { postLogin, type Owner } from '../api.ts'
-
-const KEY = 'ontable:auth'
-type Saved = { owner: Owner; token: string }
+import { getMe, postLogin, postLogout, type Owner } from '../api.ts'
 
 export const useAuthStore = defineStore('auth', {
-  state: () => {
-    const saved = JSON.parse(sessionStorage.getItem(KEY) ?? 'null') as Saved | null
-    return { owner: saved?.owner ?? null, token: saved?.token ?? null }
-  },
+  state: () => ({ owner: null as Owner | null }),
   getters: {
     isLoggedIn: (state) => state.owner !== null,
   },
   actions: {
-    async login(id: string, password: string) {
-      const result = await postLogin(id, password)
-      if (!result) return false
-      this.owner = result.owner
-      this.token = result.token
-      sessionStorage.setItem(KEY, JSON.stringify(result))
-      return true
+    // 새로 고치면 메모리가 비므로 앱이 시작할 때 서버의 세션으로 다시 채운다
+    async restore() {
+      this.owner = await getMe().catch(() => null)
     },
-    logout() {
+    async login(id: string, password: string) {
+      this.owner = await postLogin(id, password)
+      return this.owner !== null
+    },
+    async logout() {
+      await postLogout()
       this.owner = null
-      this.token = null
-      sessionStorage.removeItem(KEY)
     },
   },
 })

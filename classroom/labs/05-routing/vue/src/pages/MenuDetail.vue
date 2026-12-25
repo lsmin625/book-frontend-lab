@@ -2,7 +2,7 @@
 import { useQuery } from '@tanstack/vue-query'
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { formatPrice, getMenu } from '../api.ts'
+import { formatPrice, getMenu, menuName } from '../api.ts'
 import { useCartStore } from '../stores/cart.ts'
 
 const route = useRoute()
@@ -14,7 +14,7 @@ const { data: menu, isPending } = useQuery({ queryKey: ['menu', 101, menuId], qu
 <template>
   <p v-if="isPending" class="empty">메뉴를 불러오는 중…</p>
   <section v-else-if="menu" class="detail">
-    <h2 class="name">{{ menu.name }}</h2>
+    <h2 class="name">{{ menuName(menu) }}</h2>
     <p class="price">{{ formatPrice(menu.price) }}</p>
     <p v-if="menu.soldOut" class="state">품절</p>
     <button v-else class="add" @click="cart.add(menu.id)">담기</button>

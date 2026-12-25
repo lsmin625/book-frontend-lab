@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { useQuery } from '@tanstack/vue-query'
 import { useRouter } from 'vue-router'
-import { formatPrice, getMenus } from '../api.ts'
+import { formatPrice, getMenus, menuName } from '../api.ts'
 import { useAuthStore } from '../stores/auth.ts'
 
 const router = useRouter()
 const auth = useAuthStore()
 const { data: menus } = useQuery({ queryKey: ['menus', 101], queryFn: getMenus })
 
-function leave() {
-  auth.logout()
+async function leave() {
+  await auth.logout()
   router.replace('/admin/login')
 }
 </script>
@@ -20,7 +20,7 @@ function leave() {
     <button @click="leave">로그아웃</button>
   </header>
   <div v-for="menu in menus" :key="menu.id" class="row">
-    <span class="name">{{ menu.name }}</span>
+    <span class="name">{{ menuName(menu) }}</span>
     <span>{{ formatPrice(menu.price) }}</span>
     <span class="state" :class="{ on: !menu.soldOut }">{{ menu.soldOut ? '품절' : '판매 중' }}</span>
   </div>
