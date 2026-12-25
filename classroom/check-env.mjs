@@ -55,7 +55,7 @@ const codeV = firstLine(run('code --version'))
 add(codeV ? OK : WARN, 'VS Code (code 명령)', codeV ?? '명령을 찾을 수 없음 — VS Code에서 "Shell Command: Install code command" 실행')
 if (codeV) {
   const liveServer = (run('code --list-extensions') ?? '').toLowerCase().includes('ritwickdey.liveserver')
-  add(liveServer ? OK : WARN, 'VS Code 확장: Live Server', liveServer ? '설치됨' : '설치되지 않음 — 확장 탭에서 "Live Server" 설치 (오리엔테이션 0-4)')
+  add(liveServer ? OK : WARN, 'VS Code 확장: Live Server', liveServer ? '설치됨' : '설치되지 않음 — 확장 탭에서 "Live Server" 설치')
 }
 
 // 5. AI Agent (하나 이상)
@@ -88,7 +88,7 @@ async function reach(url) {
 const net = await Promise.all(hosts.map(async ([name, url]) => [name, url, await reach(url)]))
 for (const [name, url, ok] of net) {
   const required = name === 'npm registry' || name === 'GitHub'
-  add(ok ? OK : required ? FAIL : WARN, `네트워크: ${name}`, ok ? '접속 가능' : `${url} 접속 실패 — Wi-Fi·VPN·프록시 확인 (SETUP.md 4장)`)
+  add(ok ? OK : required ? FAIL : WARN, `네트워크: ${name}`, ok ? '접속 가능' : `${url} 접속 실패 — Wi-Fi·VPN·프록시 확인`)
 }
 
 // 7. 개발 서버 포트
@@ -111,5 +111,5 @@ for (const { status, name, detail } of results) console.log(`${status} ${name.pa
 const fails = results.filter((r) => r.status === FAIL).length
 const warns = results.filter((r) => r.status === WARN).length
 console.log('─'.repeat(60))
-console.log(fails ? `❌ ${fails}개 항목을 강의 전에 해결해야 한다. classroom/SETUP.md 6장 참고.` : '✅ 실습 준비 완료' + (warns ? ` (⚠️  ${warns}개 권장 사항 확인)` : ''))
+console.log(fails ? `❌ ${fails}개 항목을 실습 전에 해결해야 한다. 책의 부록 A "증상별 해결 방법"(강의는 classroom/SETUP.md 6장) 참고.` : '✅ 실습 준비 완료' + (warns ? ` (⚠️  ${warns}개 권장 사항 확인)` : ''))
 process.exitCode = fails ? 1 : 0
