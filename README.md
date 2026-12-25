@@ -30,7 +30,7 @@
 | `classroom/SETUP.md` | 실습 환경 구성 가이드 |
 | `classroom/check-env.mjs` | 환경 점검 스크립트 |
 | `classroom/labs/` | 실습 폴더 - 실습마다 하나 |
-| `classroom/examples/` | 책의 본문에서 따라 하는 예제 - 폴더 번호는 책의 장 |
+| `classroom/examples/` | 책의 본문에서 따라 하는 예제 - 폴더 번호는 예제를 처음 여는 책의 장 |
 | `classroom/templates/ai-session-kit/` | 세션 진행 관리 킷 - 지침 파일 · 진행 기록 · 결정 기록 · 작업 이력 · 명세의 템플릿 |
 
 ## 실습
