@@ -47,7 +47,7 @@
 
 ## 선택 단계: 작업 하나를 끝까지
 
-계획을 승인한 뒤 시간이 남으면, 작업 목록의 첫 작업부터 주문 보내기를 끝까지 만들게 한다. 어묵을 담아 주문하는 장면을 AI Agent가 직접 화면에서 확인하게 하려면 `mcp-examples/`의 설정을 자기 도구의 자리로 복사한다 (`mcp-examples/README.md`). 연결이 어려우면 DevTools의 Network 탭에서 직접 확인한다.
+계획을 승인한 뒤 시간이 남으면, 작업 목록의 첫 작업부터 주문 보내기를 끝까지 만들게 한다. 어묵을 담아 주문하는 장면을 AI Agent가 직접 화면에서 확인하게 하려면 `mcp-examples/`의 설정을 자기 도구의 자리로 복사한다 (`mcp-examples/README.md`). 연결이 어려우면 개발자 도구의 Network 탭에서 직접 확인한다.
 
 ## 검증 포인트
 
@@ -59,7 +59,7 @@
 
 ## 처음으로 되돌리기
 
-실습을 다시 하려면 이 폴더의 변경을 되돌리고, 브라우저에 남은 장바구니를 지운다 (DevTools의 Application 탭 → Local storage → `ontable-cart-101` 삭제).
+실습을 다시 하려면 이 폴더의 변경을 되돌리고, 브라우저에 남은 장바구니를 지운다 (개발자 도구의 Application 탭 → Local storage → `ontable-cart-101` 삭제).
 
 ```bash
 git restore .

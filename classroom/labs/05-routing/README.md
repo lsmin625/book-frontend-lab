@@ -32,7 +32,7 @@
 
 3. 먼저 눌러서 다녀 본다: 메뉴판 → 떡볶이 → 담기 → "사장님 로그인" → 로그인(`owner101` / `golmok!23`) → 메뉴 관리 → 로그아웃.
 4. 로그아웃한 채 주소창에 `/admin/stores/101/menus`를 직접 쳐 본다.
-5. 메뉴판에서 떡볶이를 담고 새로 고친다. DevTools의 Application 탭에서 Local storage를 본다.
+5. 메뉴판에서 떡볶이를 담고 새로 고친다. 개발자 도구의 Application 탭에서 Local storage를 본다.
 6. Network 탭을 열고 주소창에 `/stores/101/menu/99`를 쳐 본다.
 7. 새 터미널을 열어 같은 폴더에서 자신의 AI Agent를 실행하고, 직접 작성한 지시문을 입력한다.
 

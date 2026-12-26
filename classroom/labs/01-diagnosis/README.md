@@ -11,7 +11,7 @@
 
 ## 질문
 
-DevTools로 어느 단계에서 끊겼는지 찾고, 증상 · 증거 · 기대하는 결과를 담아 어떻게 다시 지시할까?
+개발자 도구로 어느 단계에서 끊겼는지 찾고, 증상 · 증거 · 기대하는 결과를 담아 어떻게 다시 지시할까?
 
 ## 진행
 
@@ -23,7 +23,7 @@ DevTools로 어느 단계에서 끊겼는지 찾고, 증상 · 증거 · 기대�
    node server.mjs
    ```
 
-3. 브라우저에서 <http://localhost:3000>을 열고 DevTools를 연다. Console · Sources · Network 탭으로 원인을 찾는다.
+3. 브라우저에서 <http://localhost:3000>을 열고 개발자 도구를 연다. Console · Sources · Network 탭으로 원인을 찾는다.
 4. 새 터미널을 열어 같은 폴더에서 자신의 AI Agent를 실행하고, 직접 작성한 지시문을 입력한다.
 
    ```bash
@@ -47,9 +47,9 @@ DevTools로 어느 단계에서 끊겼는지 찾고, 증상 · 증거 · 기대�
    node server.mjs --long-cache
    ```
 
-2. DevTools의 Disable cache를 끈 상태로 브라우저에서 <http://localhost:3000>을 한 번 연다.
+2. 개발자 도구의 Disable cache를 끈 상태로 브라우저에서 <http://localhost:3000>을 한 번 연다.
 3. AI Agent에게 작은 수정을 지시한다. 예: "품절 메뉴 이름 뒤에 (품절)을 붙여줘"
-4. 새로 고침해도 화면이 그대로인지 확인하고, DevTools로 원인을 찾아 다시 지시한다.
+4. 새로 고침해도 화면이 그대로인지 확인하고, 개발자 도구로 원인을 찾아 다시 지시한다.
 
 ## 파일
 

@@ -11,7 +11,7 @@ AI Agent가 개발 서버의 화면을 직접 열어 보게 하는 브라우저 
 | 서버 | 하는 일 |
 |---|---|
 | `@playwright/mcp` | 브라우저를 열어 누르고 입력하고, 화면을 접근성 스냅샷(역할 · 이름의 목록)과 스크린샷으로 읽는다 |
-| `chrome-devtools-mcp` | Chrome을 열어 DevTools의 Console · Network · 성능 기록을 읽는다 |
+| `chrome-devtools-mcp` | Chrome을 열어 개발자 도구의 Console · Network · 성능 기록을 읽는다 |
 
 - `--isolated`: 매번 빈 브라우저 프로필로 띄우고 끝나면 지운다. 평소 로그인해 쓰는 브라우저에 연결하지 않기 위해서다 - 연결하는 옵션(`--extension` · `--autoConnect`)은 쓰지 않는다
 - 개발 서버(`npm run dev`)는 미리 켜 두거나, AI Agent가 켜도 되는지 승인한다. 확인이 끝나면 끈다

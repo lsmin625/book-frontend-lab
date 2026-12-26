@@ -30,7 +30,7 @@
    npm run dev        # 터미널 2: 개발 서버 → localhost:5173
    ```
 
-5. 두 서버를 끄고(Ctrl+C), 빌드해서 배포 서버로 연다. DevTools의 Network 탭을 함께 연다.
+5. 두 서버를 끄고(Ctrl+C), 빌드해서 배포 서버로 연다. 개발자 도구의 Network 탭을 함께 연다.
 
    ```bash
    npm run build
