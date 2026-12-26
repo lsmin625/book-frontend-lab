@@ -575,7 +575,7 @@ components:
           oneOf:
             - $ref: '#/components/schemas/Localized'
             - type: 'null'
-        price: { type: integer, minimum: 100, maximum: 1000000 }
+        price: { type: integer, minimum: 0, maximum: 100000, multipleOf: 100 }
     MenuPatch:
       type: object
       description: 바꿀 값만
@@ -587,7 +587,7 @@ components:
           oneOf:
             - $ref: '#/components/schemas/Localized'
             - type: 'null'
-        price: { type: integer, minimum: 100, maximum: 1000000 }
+        price: { type: integer, minimum: 0, maximum: 100000, multipleOf: 100 }
         soldOut: { type: boolean }
     OrderStatus:
       type: string
@@ -676,7 +676,7 @@ components:
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
-          example: { code: INVALID_MENU, message: '가격은 100원 ~ 1,000,000원입니다', field: price }
+          example: { code: INVALID_MENU, message: '가격은 0원 ~ 100,000원, 100원 단위입니다', field: price }
     DuplicateName:
       description: 같은 이름의 메뉴가 있음
       content:
