@@ -4,10 +4,9 @@ import { after, before, test } from 'node:test'
 import { openDb } from './db.mjs'
 import { createApi } from './server.mjs'
 
-let server, db, base
+let server, base
 before(async () => {
-  db = openDb({ file: ':memory:' })
-  server = createApi({ db, delay: 0 })
+  server = createApi({ db: openDb({ file: ':memory:' }) })
   await new Promise((resolve) => server.listen(0, 'localhost', resolve))
   base = `http://localhost:${server.address().port}/api`
 })
@@ -27,7 +26,6 @@ async function call(method, path, body, cookie) {
 }
 const login = async (id, password) => (await call('POST', '/auth/login', { id, password })).cookie
 const order = (store = 101, items = [{ menuId: 1, qty: 2 }, { menuId: 5, qty: 1 }]) => call('POST', `/stores/${store}/orders`, { table: 3, items })
-const age = (id, seconds) => db.prepare('UPDATE orders SET createdAt = createdAt - ? WHERE id = ?').run(seconds * 1000, id)
 
 test('첫 주문은 2401번이고 합계는 서버가 계산한다', async () => {
   const { status, body } = await order()
@@ -39,19 +37,6 @@ test('품절, 영업 전, 잘못된 주문을 거절한다', async () => {
   assert.equal((await order(103, [{ menuId: 1, qty: 1 }])).body.code, 'STORE_CLOSED')
   for (const items of [[], [{ menuId: 99, qty: 1 }], [{ menuId: 1, qty: 21 }], [null]]) assert.equal((await order(101, items)).body.code, 'INVALID_ORDER')
   assert.equal((await order(999)).body.code, 'STORE_NOT_FOUND')
-})
-
-test('사장님이 바꾸지 않은 주문만 저절로 바뀐다', async () => {
-  const cookie = await login('owner101', 'golmok!23')
-  const auto = (await order()).body.id
-  const mine = (await order()).body.id
-  await call('PATCH', `/admin/stores/101/orders/${mine}`, { status: 'cooking' }, cookie)
-  age(auto, 21)
-  assert.equal((await call('GET', `/stores/101/orders/${auto}`)).body.status, 'cooking')
-  age(auto, 40)
-  age(mine, 61)
-  assert.equal((await call('GET', `/stores/101/orders/${auto}`)).body.status, 'served')
-  assert.equal((await call('GET', `/stores/101/orders/${mine}`)).body.status, 'cooking')
 })
 
 test('주문 상태는 순서대로만 바뀌고 취소한 주문은 바꿀 수 없다', async () => {

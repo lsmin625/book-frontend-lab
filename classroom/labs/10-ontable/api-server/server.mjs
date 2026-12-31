@@ -1,20 +1,15 @@
 // OnTables API 서버 - ../provided/openapi.yaml대로 응답한다. 고치지 않고 실행만 한다
 // 실행: npm start → http://localhost:4000/api
-//   --manual   주문 상태를 저절로 바꾸지 않음 (사장님 화면을 만든 뒤)
 //   --empty    시험용 가게 없이 시작 (배포할 때)
-//   --delay=N  응답을 늦추는 시간(ms, 기본 500)
 // 환경 변수: PORT(기본 4000) · HOST(기본 localhost) · DB_FILE(기본 ./data.db)
 import { randomBytes, randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
-import { setTimeout as sleep } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 import { checkPassword, hashPassword, openDb } from './db.mjs'
 
 const CATEGORIES = ['snack', 'drinks', 'soup', 'side', 'coffee', 'food']
 const STATUSES = ['received', 'cooking', 'served', 'canceled']
-const COOKING_AFTER = 20_000
-const SERVED_AFTER = 60_000
 const MAX_JSON = 100_000
 const MAX_PHOTO = 2 * 1024 * 1024
 const PHOTO_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }
@@ -29,7 +24,7 @@ const fail = (...args) => {
   throw new ApiError(...args)
 }
 
-export function createApi({ db, manual = false, delay = 500 }) {
+export function createApi({ db, log = false }) {
   const streams = new Set()
 
   // ── 데이터를 응답의 모양으로 ──
@@ -59,21 +54,9 @@ export function createApi({ db, manual = false, delay = 500 }) {
   const findMenu = (storeId, id) =>
     db.prepare('SELECT * FROM menus WHERE storeId = ? AND id = ?').get(storeId, id) ??
     fail(404, 'MENU_NOT_FOUND', '없는 메뉴입니다')
-  const findOrder = (storeId, id) => {
-    autoProgress()
-    return (
-      db.prepare('SELECT * FROM orders WHERE storeId = ? AND id = ?').get(storeId, id) ??
-      fail(404, 'ORDER_NOT_FOUND', '없는 주문입니다')
-    )
-  }
-
-  // 사장님이 손대지 않은 주문은 시간이 지나면 저절로 바뀐다(연습용)
-  function autoProgress() {
-    if (manual) return
-    const now = Date.now()
-    db.prepare(`UPDATE orders SET status = CASE WHEN createdAt <= ? THEN 'served' ELSE 'cooking' END
-      WHERE touched = 0 AND status IN ('received', 'cooking') AND createdAt <= ?`).run(now - SERVED_AFTER, now - COOKING_AFTER)
-  }
+  const findOrder = (storeId, id) =>
+    db.prepare('SELECT * FROM orders WHERE storeId = ? AND id = ?').get(storeId, id) ??
+    fail(404, 'ORDER_NOT_FOUND', '없는 주문입니다')
 
   // ── 로그인 ──
   const sidOf = (req) => /(?:^|;\s*)sid=([^;]+)/.exec(req.headers.cookie ?? '')?.[1]
@@ -226,7 +209,6 @@ export function createApi({ db, manual = false, delay = 500 }) {
 
     ['GET', '/admin/stores/:storeId/orders', ({ req, storeId, url }) => {
       requireStore(req, storeId)
-      autoProgress()
       const wanted = (url.searchParams.get('status') ?? '').split(',').filter((status) => STATUSES.includes(status))
       const statuses = wanted.length ? wanted : STATUSES
       const limit = Math.min(Math.max(Math.trunc(Number(url.searchParams.get('limit') ?? 50)) || 50, 1), 100)
@@ -242,7 +224,7 @@ export function createApi({ db, manual = false, delay = 500 }) {
       if (status === 'served') fail(409, 'INVALID_STATUS', '서빙 완료된 주문은 바꿀 수 없습니다')
       const next = { received: ['cooking', 'canceled'], cooking: ['served', 'canceled'] }[status]
       if (!next.includes(body.status)) fail(409, 'INVALID_STATUS', '접수, 조리 중, 서빙 완료의 순서로만 바꿀 수 있습니다')
-      update('orders', { status: body.status, touched: 1 }, 'id = ?', orderId)
+      update('orders', { status: body.status }, 'id = ?', orderId)
       return [200, toOrder(findOrder(storeId, orderId))]
     }],
 
@@ -332,10 +314,8 @@ export function createApi({ db, manual = false, delay = 500 }) {
 
   return createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost')
-    const started = Date.now()
-    res.on('finish', () => delay && console.log(`${req.method} ${url.pathname}${url.search} → ${res.statusCode}`))
-    const send = async (status, body, headers = {}) => {
-      await sleep(Math.max(0, delay - (Date.now() - started)))
+    if (log) res.on('finish', () => console.log(`${req.method} ${url.pathname}${url.search} → ${res.statusCode}`))
+    const send = (status, body, headers = {}) => {
       res.writeHead(status, { ...(body && { 'Content-Type': 'application/json; charset=utf-8' }), 'Cache-Control': 'no-store', ...headers })
       res.end(body ? JSON.stringify(body) : undefined)
     }
@@ -355,30 +335,27 @@ export function createApi({ db, manual = false, delay = 500 }) {
       const params = Object.fromEntries(route.names.map((name, index) => [name, values[index]]))
       const needsJson = ['POST', 'PATCH'].includes(req.method) && !/\/(photo|logout)$/.test(url.pathname)
       const body = needsJson ? await readJson(req) : undefined
-      await send(...(await route.handle({ req, url, body, ...params })))
+      send(...(await route.handle({ req, url, body, ...params })))
     } catch (error) {
       if (!(error instanceof ApiError)) console.error(error)
       const { status, code, message, field } = error instanceof ApiError ? error : new ApiError(500, 'SERVER_ERROR', '서버에 문제가 생겼습니다')
       if (res.headersSent) return res.end()
-      await send(status, { code, message, ...(field && { field }) })
+      send(status, { code, message, ...(field && { field }) })
     }
   })
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2)
-  const manual = args.includes('--manual')
-  const delay = Number(args.find((arg) => arg.startsWith('--delay='))?.slice(8) ?? 500)
   const port = Number(process.env.PORT || 4000)
   const db = openDb({ seed: !args.includes('--empty') })
-  const server = createApi({ db, manual, delay })
+  const server = createApi({ db, log: true })
   server.on('error', (error) => {
     console.error(error.code === 'EADDRINUSE' ? `${port}번 포트를 다른 프로그램이 쓰고 있습니다. 이미 켠 API 서버가 있는지 확인해 주세요.` : error)
     process.exit(1)
   })
   server.listen(port, process.env.HOST || 'localhost', () => {
     console.log(`OnTables API 서버 http://localhost:${port}/api`)
-    console.log(manual ? '주문 상태: 사장님이 바꿀 때만 바뀜' : '주문 상태: 사장님이 바꾸지 않으면 20초 뒤 조리 중, 60초 뒤 서빙 완료')
     console.log('멈추기: Ctrl + C')
   })
 }

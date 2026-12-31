@@ -33,7 +33,7 @@ export function openDb({ file = DB_FILE, seed = true } = {}) {
     CREATE TABLE IF NOT EXISTS orders (
       id INTEGER PRIMARY KEY AUTOINCREMENT, storeId INTEGER NOT NULL REFERENCES stores(id), tableNo INTEGER NOT NULL,
       status TEXT NOT NULL DEFAULT 'received', items TEXT NOT NULL, total INTEGER NOT NULL,
-      createdAt INTEGER NOT NULL, touched INTEGER NOT NULL DEFAULT 0);
+      createdAt INTEGER NOT NULL);
   `)
   const empty = !db.prepare("SELECT 1 FROM sqlite_sequence WHERE name = 'orders'").get()
   if (empty) {
