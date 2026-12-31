@@ -47,7 +47,7 @@
 | [`07-components`](classroom/labs/07-components) | 이름 없이 적힌 사장님의 메모 (`vue` · `react`) | 8 UI 컴포넌트와 인터랙션 |
 | [`08-ssr`](classroom/labs/08-ssr) | 화면에서는 멀쩡한 메뉴판 (`nuxt` · `next`) | 7 프레임워크 실전 |
 | [`09-spec`](classroom/labs/09-spec) | 주문을 보내는 장바구니 (`vue` · `react`) | 9 AI Agent와 협업하기 |
-| [`10-ontable`](classroom/labs/10-ontable) | 종합 실습 - 화면 시안과 API 명세를 받아 내 프로젝트에서 요구사항부터 구현(이 폴더에서 작업하지 않음) | 10 종합 실습 |
+| [`10-ontable`](classroom/labs/10-ontable) | 종합 실습 - 화면 시안과 API 명세, API 서버를 받아 내 프로젝트에서 요구사항부터 구현(이 폴더에서는 API 서버만 실행) | 10 종합 실습 |
 
 - 폴더 이름 앞의 번호는 책 《AI Agent로 구현하는 프론트엔드》에서 실습이 나오는 순서입니다. 강의의 Part는 표의 마지막 칸으로 찾습니다.
 - Part 6 이후의 실습은 Vue와 React(Part 7은 Nuxt와 Next.js) 가운데 고른 쪽 폴더에서만 `npm ci`를 실행합니다.

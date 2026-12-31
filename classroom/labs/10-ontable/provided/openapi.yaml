@@ -6,8 +6,7 @@ info:
     name: 실습용 - OnTables 종합 실습
   summary: 골목 식당 테이블 주문 서비스의 API
   description: |
-    OnTables 프론트엔드 종합 실습의 API 명세다. 서버는 이 명세대로 이미 구현되어 있다고 가정한다.
-    개발과 시연은 이 명세로 만든 목업 서버로 한다.
+    OnTables 프론트엔드 종합 실습의 API 명세다. 서버는 이 명세대로 구현되어 있고, `10-ontable/api-server`에서 실행한다.
 
     - 가격 · 합계: 원 단위 정수. 합계는 서버가 메뉴 가격으로 계산한다 - 화면이 보낸 값을 믿지 않는다.
     - 시각: ISO 8601 UTC 문자열. 화면이 손님의 언어와 가게의 시간대(Asia/Seoul)에 맞춰 표시한다.
@@ -74,11 +73,11 @@ paths:
                 golmok:
                   summary: 골목분식(101) - 순대는 품절
                   value:
-                    - { id: 1, category: snack, name: { ko: 떡볶이, en: Tteokbokki }, description: { ko: 쫄깃한 밀떡을 고추장 양념에 끓였습니다, en: Chewy rice cakes simmered in a sweet and spicy gochujang sauce }, price: 5000, soldOut: false, photo: /photos/tteokbokki.svg }
-                    - { id: 2, category: snack, name: { ko: 김밥, en: Gimbap }, description: { ko: 단무지 · 시금치 · 달걀을 넣은 기본 김밥, en: 'Rice rolls with pickled radish, spinach and egg' }, price: 4000, soldOut: false, photo: /photos/gimbap.svg }
-                    - { id: 3, category: snack, name: { ko: 어묵, en: Fish Cake Skewers }, description: null, price: 3000, soldOut: false, photo: /photos/eomuk.svg }
-                    - { id: 4, category: snack, name: { ko: 순대, en: Sundae (Korean Sausage) }, description: { ko: 찹쌀 순대와 간 · 허파, en: Glutinous rice sausage with liver and lung }, price: 5000, soldOut: true, photo: /photos/sundae.svg }
-                    - { id: 5, category: drinks, name: { ko: 식혜, en: Sikhye (Sweet Rice Drink) }, description: { ko: 직접 끓인 달콤한 쌀 음료, en: Homemade sweet rice drink }, price: 2000, soldOut: false, photo: /photos/sikhye.svg }
+                    - { id: 1, category: snack, name: { ko: 떡볶이, en: Tteokbokki }, description: { ko: 쫄깃한 밀떡을 고추장 양념에 끓였습니다, en: Chewy rice cakes simmered in a sweet and spicy gochujang sauce }, price: 5000, soldOut: false, photo: /api/photos/tteokbokki.svg }
+                    - { id: 2, category: snack, name: { ko: 김밥, en: Gimbap }, description: { ko: 단무지 · 시금치 · 달걀을 넣은 기본 김밥, en: 'Rice rolls with pickled radish, spinach and egg' }, price: 4000, soldOut: false, photo: /api/photos/gimbap.svg }
+                    - { id: 3, category: snack, name: { ko: 어묵, en: Fish Cake Skewers }, description: null, price: 3000, soldOut: false, photo: /api/photos/eomuk.svg }
+                    - { id: 4, category: snack, name: { ko: 순대, en: Sundae (Korean Sausage) }, description: { ko: 찹쌀 순대와 간 · 허파, en: Glutinous rice sausage with liver and lung }, price: 5000, soldOut: true, photo: /api/photos/sundae.svg }
+                    - { id: 5, category: drinks, name: { ko: 식혜, en: Sikhye (Sweet Rice Drink) }, description: { ko: 직접 끓인 달콤한 쌀 음료, en: Homemade sweet rice drink }, price: 2000, soldOut: false, photo: /api/photos/sikhye.svg }
                 halmae:
                   summary: 할매국밥(102) - 사진 없음
                   value:

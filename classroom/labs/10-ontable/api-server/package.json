@@ -1,0 +1,12 @@
+{
+  "name": "ontable-api-server",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.mjs",
+    "start:manual": "node server.mjs --manual",
+    "reset": "node reset.mjs",
+    "test": "node --test"
+  }
+}
