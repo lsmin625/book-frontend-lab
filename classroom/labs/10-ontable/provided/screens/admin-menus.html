@@ -10,7 +10,9 @@
 시안: 사장님 메뉴 관리 /admin/stores/101/menus
 - 메뉴 목록 표: 사진 · 이름 · 분류 · 가격 · 품절 스위치(role="switch" + aria-checked, 글자로도 "품절" · "판매 중")
 - 스위치는 응답을 기다리지 않고 먼저 바뀌고, 실패하면 되돌리고 오류 띠
-- 선택 과제(등록 · 수정 · 삭제 · 사진)은 이 화면에 더함 - 입력 칸은 .ot-field, 서버의 field 오류는 .ot-field__error
+- "메뉴 등록"은 admin-menu-new.html로
+- 영업 시작 · 종료: 지금 상태는 배지로, 버튼에는 누르면 할 일을 적음. 영업 전 모습은 states.html
+- 선택 과제(수정 · 삭제 · 사진)는 이 화면에 더함 - 입력 칸은 .ot-field, 서버의 field 오류는 .ot-field__error
 -->
 <body>
 <header class="ot-admin-header">
@@ -20,7 +22,12 @@
   <button class="ot-btn ot-btn--sm" type="button">로그아웃</button>
 </header>
 <main class="ot-page ot-page--wide">
-  <h1 style="margin-bottom:16px">메뉴 관리</h1>
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px">
+    <h1 style="margin-right:auto">메뉴 관리</h1>
+    <span class="ot-badge ot-badge--served">영업 중</span>
+    <button class="ot-btn" type="button">영업 종료</button>
+    <a class="ot-btn ot-btn--primary" href="admin-menu-new.html">메뉴 등록</a>
+  </div>
   <table class="ot-table">
     <thead><tr><th scope="col"><span class="ot-visually-hidden">사진</span></th><th scope="col">이름</th><th scope="col">분류</th><th scope="col">가격</th><th scope="col">품절</th></tr></thead>
     <tbody>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가게 등록 - 사장님</title>
+<link rel="stylesheet" href="ontable.css">
+</head>
+<!--
+시안: 가게 등록 /admin/stores/new
+- 가입한 뒤, 또는 로그인했는데 가게가 없을 때(storeId가 null) 이 화면으로
+- 영문 이름은 영어를 고른 손님의 메뉴판에 표시
+- 등록하면 새 가게의 메뉴 관리로 - 메뉴가 없고 영업 전인 상태(states.html)
+-->
+<body>
+<main class="ot-login">
+  <h1 class="ot-login__title">가게 등록</h1>
+  <form>
+    <div class="ot-field">
+      <label for="ko">가게 이름</label>
+      <input id="ko" name="name.ko" value="햇살분식">
+    </div>
+    <div class="ot-field">
+      <label for="en">영문 이름</label>
+      <input id="en" name="name.en" value="Haetsal Bunsik">
+    </div>
+    <button class="ot-btn ot-btn--primary ot-btn--block" type="submit">가게 등록</button>
+  </form>
+</main>
+</body>
+</html>
