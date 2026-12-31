@@ -1,4 +1,4 @@
-// 실습용 배포 서버 흉내(사장님 가게의 주소) - 고치지 않는다
+// 실습용 배포 서버 흉내(손님이 여는 주소) - 고치지 않는다
 // 실행: npm run build → npm run serve → http://localhost:4000
 // 빌드 결과물(dist)과 메뉴 API를 같은 주소에서 내준다. 여기에는 3000번의 개발용 API 서버가 없다
 import { createServer } from 'node:http'

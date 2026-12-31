@@ -9,7 +9,7 @@ Copyright (c) 2026 이상민
 - 저장소 첫머리의 `README.md`
 - `classroom/SETUP.md`
 - 실습 폴더 첫머리의 `README.md` (`classroom/labs/<실습>/README.md`)
-- 종합 실습의 `classroom/labs/10-ontable/requirements.md` · `guide.md`
+- 종합 실습의 `classroom/labs/10-ontable/reference/requirements.md` · `guide.md`
 
 그 밖의 파일(실습 코드 · 세션 킷의 템플릿 · 화면 시안과 표준 CSS · 메뉴 그림 · API 명세 · 점검 스크립트)은 [`LICENSE`](LICENSE)의 MIT 라이선스를 따른다.
 

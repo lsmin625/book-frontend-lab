@@ -7,7 +7,7 @@ info:
   summary: 골목 식당 테이블 주문 서비스의 API
   description: |
     OnTables 프론트엔드 종합 실습의 API 명세다. 서버는 이 명세대로 이미 구현되어 있다고 가정한다.
-    개발과 시연은 이 명세로 만든 목업 서버로 한다 - 목업 서버의 동작 요구는 requirements.md 7장.
+    개발과 시연은 이 명세로 만든 목업 서버로 한다.
 
     - 가격 · 합계: 원 단위 정수. 합계는 서버가 메뉴 가격으로 계산한다 - 화면이 보낸 값을 믿지 않는다.
     - 시각: ISO 8601 UTC 문자열. 화면이 손님의 언어와 가게의 시간대(Asia/Seoul)에 맞춰 표시한다.
@@ -24,7 +24,7 @@ tags:
   - name: admin
     description: 사장님 - 로그인 필요, 자기 가게만
   - name: optional
-    description: 선택 과제 (requirements.md 5장)
+    description: 선택 과제
 
 paths:
   /stores/{storeId}:
@@ -339,7 +339,7 @@ paths:
       tags: [admin]
       operationId: updateMenu
       summary: 메뉴 수정 (품절 포함 - 바꿀 값만)
-      description: 필수 기능에서는 품절 `{ soldOut }`만 쓴다. 다른 값의 수정은 선택 과제 S-1.
+      description: 필수 기능에서는 품절 `{ soldOut }`만 쓴다. 다른 값의 수정은 선택 과제.
       security:
         - sessionCookie: []
       parameters:
@@ -376,7 +376,7 @@ paths:
     delete:
       tags: [admin, optional]
       operationId: deleteMenu
-      summary: 메뉴 삭제 (S-1)
+      summary: 메뉴 삭제
       security:
         - sessionCookie: []
       parameters:
@@ -396,7 +396,7 @@ paths:
     post:
       tags: [admin, optional]
       operationId: createMenu
-      summary: 메뉴 등록 (S-1)
+      summary: 메뉴 등록
       security:
         - sessionCookie: []
       parameters:
@@ -428,7 +428,7 @@ paths:
     post:
       tags: [admin, optional]
       operationId: uploadMenuPhoto
-      summary: 메뉴 사진 올리기 (S-1)
+      summary: 메뉴 사진 올리기
       security:
         - sessionCookie: []
       parameters:
@@ -478,7 +478,7 @@ paths:
     get:
       tags: [admin, optional]
       operationId: streamOrders
-      summary: 새 주문 스트림 (S-2, 서버 전송 이벤트)
+      summary: 새 주문 스트림 (서버 전송 이벤트)
       description: |
         새 주문이 들어올 때마다 `order` 이벤트를 보낸다. 이벤트의 data는 Order JSON 한 줄이다.
         화면과 같은 출처이므로 브라우저의 EventSource도 세션 쿠키를 함께 보낸다.

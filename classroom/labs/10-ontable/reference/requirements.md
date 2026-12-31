@@ -1,7 +1,9 @@
-# OnTables 요구사항
+# OnTables 요구사항 (참조용)
+
+> **복사해서 쓰는 문서가 아니다.** 내 요구사항을 먼저 만들고, 빠진 것과 다르게 정한 것을 찾을 때 연다. 정답이 아니라 하나의 예다.
 
 > 골목 식당의 테이블 주문 서비스 **OnTables**의 프론트엔드 요구사항이다.
-> 화면의 모양은 `screens/`의 시안, API는 `openapi.yaml`을 따른다. 서버 API는 이미 구현되어 있다고 가정하고, 개발과 시연은 직접 만든 목업 서버로 한다.
+> 화면의 모양은 `provided/screens/`의 시안, API는 `provided/openapi.yaml`을 따른다. 서버 API는 이미 구현되어 있다고 가정하고, 개발과 시연은 직접 만든 목업 서버로 한다.
 > 이 문서는 **무엇이 되어야 하는지**만 정한다. 어떻게 만들지(AI Agent · 프레임워크 · 라이브러리 · 도구 · 배포하는 곳)는 모두 직접 고른다.
 
 ## 1. 서비스 개요
@@ -22,24 +24,24 @@
 | 할매국밥 | 102 | 영업 중, 메뉴에 사진 없음 | `owner102` / `halmae!23` |
 | 모퉁이카페 | 103 | 영업 전 - 주문하면 409 `STORE_CLOSED` | 없음 |
 
-메뉴 데이터는 `openapi.yaml`의 예시(`examples`)를 따른다. 사진은 `screens/photos/`에 있다.
+메뉴 데이터는 `provided/openapi.yaml`의 예시(`examples`)를 따른다. 사진은 `provided/screens/photos/`에 있다.
 
 ## 2. 화면과 주소
 
 | 사용자 | 화면 | 주소 | 시안 |
 |---|---|---|---|
-| 손님 | 메뉴판 | `/stores/:storeId/menu?table=3&lang=en` | `screens/customer-menu.html` |
-| 손님 | 메뉴 상세 | `/stores/:storeId/menu/:menuId` | `screens/customer-detail.html` |
-| 손님 | 장바구니 | `/stores/:storeId/cart` | `screens/customer-cart.html` |
-| 손님 | 주문 현황 | `/stores/:storeId/orders/:orderId` | `screens/customer-order.html` |
-| 사장님 | 로그인 | `/admin/login` | `screens/admin-login.html` |
-| 사장님 | 주문 보드 | `/admin/stores/:storeId/orders` | `screens/admin-orders.html` |
-| 사장님 | 메뉴 관리 | `/admin/stores/:storeId/menus` | `screens/admin-menus.html` |
+| 손님 | 메뉴판 | `/stores/:storeId/menu?table=3&lang=en` | `provided/screens/customer-menu.html` |
+| 손님 | 메뉴 상세 | `/stores/:storeId/menu/:menuId` | `provided/screens/customer-detail.html` |
+| 손님 | 장바구니 | `/stores/:storeId/cart` | `provided/screens/customer-cart.html` |
+| 손님 | 주문 현황 | `/stores/:storeId/orders/:orderId` | `provided/screens/customer-order.html` |
+| 사장님 | 로그인 | `/admin/login` | `provided/screens/admin-login.html` |
+| 사장님 | 주문 보드 | `/admin/stores/:storeId/orders` | `provided/screens/admin-orders.html` |
+| 사장님 | 메뉴 관리 | `/admin/stores/:storeId/menus` | `provided/screens/admin-menus.html` |
 
 - 손님 화면은 `table` · `lang` 쿼리를 화면을 옮겨도 유지한다.
 - 메뉴판 · 메뉴 상세는 처음 받는 HTML에 메뉴가 이미 들어 있다. 검색 노출과 휴대폰의 첫 화면을 위해서다. 품절은 요청마다 최신으로 보인다. 어떤 렌더링 방식으로 이 결과를 낼지는 직접 고른다.
 - 사장님 화면은 로그인한 사람만 보는 화면이라 검색 노출이 필요 없다. 렌더링 방식은 자유다.
-- 상태마다의 모습(불러오는 중 · 실패 · 비어 있음 · 알림)은 `screens/states.html`에 있다.
+- 상태마다의 모습(불러오는 중 · 실패 · 비어 있음 · 알림)은 `provided/screens/states.html`에 있다.
 
 ## 3. 기능 요구사항 - 손님
 
@@ -195,7 +197,7 @@
 | N-5 | 성능 | 메뉴판(모바일)의 LCP 2.5초 이하 · CLS 0.1 이하, 사진은 크기를 정해 두고 화면 밖 사진은 늦게 불러옴 | Lighthouse(모바일) |
 | N-6 | 보안 | 사장님의 로그인은 `HttpOnly` 세션 쿠키로 하고 화면의 코드와 브라우저 저장소에 로그인 값을 두지 않음, 사장님이 입력한 글자는 HTML로 넣지 않음, 비밀 키 · `.env`는 커밋하지 않음 | 코드 리뷰 · 저장소 |
 | N-7 | 오류 처리 | API 오류는 `code`로 나눠 안내하고, 연결 실패에는 다시 시도를 둠 - 화면이 하얗게 멈추지 않음 | 목업 서버를 끄고 열기 |
-| N-8 | 화면 모양 | `screens/`의 시안과 같은 구성 · 모양 - 색 · 간격 · 글자는 표준 CSS(`screens/ontable.css`)의 토큰 값을 따름, 스타일을 적용하는 방식은 자유 | 시안과 나란히 보기 |
+| N-8 | 화면 모양 | `provided/screens/`의 시안과 같은 구성 · 모양 - 색 · 간격 · 글자는 표준 CSS(`provided/screens/ontable.css`)의 토큰 값을 따름, 스타일을 적용하는 방식은 자유 | 시안과 나란히 보기 |
 | N-9 | 테스트 | 완료 기준을 자동으로 확인하는 테스트 - 장바구니 · 언어 정하기 같은 규칙, 화면의 동작, 손님의 주문 흐름(메뉴판 → 담기 → 주문 → 주문 현황)은 처음부터 끝까지 하나. 도구와 종류의 배분은 자유 | 테스트 명령 |
 | N-10 | 검사와 CI | 코드 검사 · 테스트 · 빌드를 명령 하나로 묶고, 푸시마다 CI에서 자동으로 실행 - 명령의 이름과 CI 도구는 자유 | CI 결과 |
 | N-11 | 배포 | 누구나 열 수 있는 주소에 배포 - 배포한 화면도 목업 서버로 동작 | 배포 주소 |
@@ -203,9 +205,9 @@
 
 ## 7. 목업 서버 요구사항
 
-서버 API는 아직 없다고 보고, `openapi.yaml`대로 답하는 목업 서버를 만든다. 방법은 자유다 - 아래의 요구를 채우는 방법을 고르고 이유를 결정 기록에 남긴다.
+서버 API는 아직 없다고 보고, `provided/openapi.yaml`대로 답하는 목업 서버를 만든다. 방법은 자유다 - 아래의 요구를 채우는 방법을 고르고 이유를 결정 기록에 남긴다.
 
-- `openapi.yaml`의 모든 필수 기능 API에 답한다. 응답의 모양과 오류의 `code`는 명세와 같다.
+- `provided/openapi.yaml`의 모든 필수 기능 API에 답한다. 응답의 모양과 오류의 `code`는 명세와 같다.
 - **첫 HTML을 만드는 곳에서도 답한다**: 메뉴판 · 메뉴 상세는 처음 받는 HTML에 메뉴가 들어 있어야 하므로(N-2), 브라우저 안에서만 답하는 목업으로는 부족할 수 있다.
 - **상태를 기억한다**: 주문 · 품절 변경이 남아서, 손님 탭과 사장님 탭이 같은 주문을 본다. 서버를 다시 켜면 처음 데이터로 돌아가도 된다.
 - **주문 상태가 저절로 바뀐다**: 사장님이 손대지 않은 주문은 20초 뒤 조리 중, 60초 뒤 서빙 완료가 된다. 사장님 화면이 없어도 주문 현황을 확인할 수 있다.
@@ -215,9 +217,9 @@
 - **배포한 화면에서도 동작한다**(N-11).
 - 실패를 일부러 만드는 방법을 README에 적는다(예: 서버를 끄기, 특정 요청을 실패시키는 설정).
 
-## 8. 제출물
+## 8. 완성한 저장소에 남는 것
 
 - GitHub 저장소 주소(공개)와 배포 주소
 - `README.md`: 고른 기술(AI Agent · 프레임워크 · 렌더링 방식 · 스타일 · 목업 서버 · 테스트 · 배포하는 곳)과 한 줄 이유, 실행 방법, 실패를 만드는 방법, 고른 선택 과제
 - 완료 기준 확인표 `docs/checklist.md`: 이 문서의 완료 기준마다 통과 · 미통과와 확인 방법(테스트 이름 · 화면에서 직접)을 적은 표. 미통과에는 이유와 다음 할 일을 적는다
-- 저장소의 기록: 세션 킷(결정 기록에 기술 선택과 이유) · `specs/` · 커밋 이력 - 발표에서 선택과 지시 과정을 돌아보는 자료
+- 저장소의 기록: 세션 킷(결정 기록에 기술 선택과 이유) · `specs/` · 커밋 이력
